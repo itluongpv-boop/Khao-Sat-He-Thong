@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1119">
+<meta name="description" content="Phần mềm khảo sát, thiết kế và dự toán hệ thống camera, Wi-Fi, mạng và âm thanh.">
+<title>Khảo sát hệ thống v1.0.0</title>
+<style>
+*{box-sizing:border-box} :root{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#e7edf5;background:#0b1119;font-synthesis:none}body{margin:0;min-width:320px}button,input,textarea{font:inherit}button{cursor:pointer;color:inherit;background:#151f2b;border:1px solid #293748;border-radius:9px;padding:9px 12px}button:hover{border-color:#2bcbb9;background:#182936}.topbar{height:62px;background:#0e151f;border-bottom:1px solid #263344;display:flex;align-items:center;justify-content:space-between;padding:0 18px;gap:12px}.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:1px}.brandmark{background:#27cbb8;color:#06211f;border-radius:8px;padding:5px 9px;font-size:20px}.brand small{color:#8190a2;font-size:11px}.top-actions{display:flex;align-items:center;gap:8px}.top-actions button:first-child{background:#21c7b5;color:#06211f;font-weight:700}.cloud-state{font-size:11px;color:#49d6a0;margin-left:8px}.projectbar{display:flex;align-items:end;gap:12px;padding:12px 18px;background:#101925;border-bottom:1px solid #263344}.projectbar>div{flex:1;min-width:0}.projectbar label,.form-row label{display:block;font-size:10px;letter-spacing:1.3px;color:#36cdbd;font-weight:800;margin-bottom:6px}.projectbar input,.form-row input,.form-row textarea,.search{width:100%;background:#0c141e;border:1px solid #2a394b;color:#e7edf5;border-radius:8px;padding:9px 10px;outline:none}.project-tools{display:flex;gap:8px;flex:0 0 auto!important}.workspace{height:calc(100vh - 142px);min-height:570px;display:grid;grid-template-columns:270px minmax(360px,1fr) 250px}.left,.right{background:#101823;overflow:auto;padding:14px;border-right:1px solid #263344}.right{border-right:0;border-left:1px solid #263344}.panel-title,.section-head{font-size:11px;letter-spacing:1.5px;font-weight:900;color:#31cbbb;margin:5px 0 12px}.toolgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.tool{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;color:#aab7c7;padding:10px 4px}.tool span{font-size:20px}.tool.active,.floor.active{border-color:#28cbb9;background:#123138;color:#4be0d0}.section-head{display:flex;justify-content:space-between;align-items:center;margin-top:22px}.section-head button{padding:3px 9px}.floor-list{display:grid;gap:6px}.floor{display:flex;justify-content:space-between;text-align:left}.floor small,.device small,.selected-head small{display:block;color:#8292a5;font-size:10px;margin-top:3px}.device{width:100%;display:flex;align-items:center;gap:10px;text-align:left;margin:6px 0;padding:10px}.device-icon{font-size:21px;width:28px;text-align:center;color:#38c9bd}.device b{font-size:12px}.device small{font-size:10px}.device.chosen{border-color:#2acbbb;background:#15333a}.search{margin:0 0 8px}.drawing{display:flex;flex-direction:column;min-width:0;background:#0b1119}.draw-toolbar,.statusbar{height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-bottom:1px solid #263344;gap:8px}.draw-toolbar button{padding:6px 10px}.muted{color:#8292a5;font-size:12px}.canvas-wrap{position:relative;flex:1;min-height:0;overflow:hidden}.canvas-hint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#111d29dd;border:1px solid #2b3b4e;border-radius:20px;padding:7px 12px;color:#9cabbc;font-size:11px;pointer-events:none}.statusbar{height:32px;border-top:1px solid #263344;border-bottom:0;color:#8292a5;font-size:10px}.empty{padding:24px 8px;text-align:center;color:#8493a5}.empty span{font-size:34px;color:#35cbbd}.empty b{display:block;color:#dce5ef;margin:10px 0}.empty p,.small-note{font-size:11px;line-height:1.5}.form-row{margin:14px 0}.form-row textarea{min-height:80px;resize:vertical}.form-row.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.selected-head{display:flex;gap:9px;align-items:center;padding:12px;background:#14212d;border:1px solid #2a394b;border-radius:10px;font-size:12px}.selected-head .device-icon{font-size:24px}.danger{border-color:#713d49;color:#ff8b9a;background:#2a1820}.full{width:100%}.stat{display:flex;justify-content:space-between;padding:9px 2px;border-bottom:1px solid #243242;color:#a5b2c1;font-size:12px}.stat b{color:#eaf1f8}.small-note{color:#77899d;margin-top:14px}@media(max-width:900px){.workspace{grid-template-columns:220px minmax(300px,1fr)}.right{display:none}.projectbar{flex-wrap:wrap}.projectbar>div{min-width:140px}.top-actions .cloud-state{display:none}}@media(max-width:620px){.topbar{height:auto;min-height:58px;padding:9px 10px;flex-wrap:wrap}.brand{font-size:12px}.top-actions{gap:5px}.top-actions button{font-size:10px;padding:7px}.projectbar{padding:8px 10px;gap:7px}.projectbar>div{min-width:calc(50% - 8px)}.project-tools{display:none!important}.workspace{height:calc(100dvh - 190px);min-height:480px;grid-template-columns:142px minmax(180px,1fr)}.left{padding:8px}.toolgrid{grid-template-columns:repeat(2,1fr)}.tool{font-size:10px;padding:7px 2px}.device{padding:8px 5px;gap:4px}.device b{font-size:10px}.device small{font-size:9px}.device-icon{width:20px;font-size:16px}.panel-title,.section-head{font-size:9px}.draw-toolbar{padding:0 7px}.draw-toolbar button{font-size:9px;padding:5px}.canvas-hint{font-size:9px;max-width:90%;white-space:normal;text-align:center}.floor{font-size:10px;padding:7px 5px}.floor small{font-size:9px}}
+
+.metric-card{background:#14212d;border:1px solid #2a394b;border-radius:9px;padding:11px;margin:10px 0;font-size:11px;line-height:1.7;color:#aab8c8}.metric-card b{color:#39d2c1}.top-actions button:disabled{opacity:.35;cursor:not-allowed}@media print{.topbar,.left,.right,.projectbar{display:none!important}}
+
+/* v1.0.0 materials, estimate and responsive release styles */
+.top-actions{flex-wrap:wrap}
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:1000;display:grid;place-items:center;padding:16px}
+.modal{width:min(1100px,100%);max-height:90vh;overflow:auto;background:#101923;border:1px solid #2a394b;border-radius:16px;padding:18px;color:#e5edf5;box-shadow:0 24px 80px rgba(0,0,0,.5)}
+.modal-head,.modal-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.modal-head h2{font-size:19px;margin:0 0 5px}.modal-head small{color:#8c9bad}
+.modal button,.modal input,.modal select{font:inherit}
+.modal button{border:1px solid #344456;border-radius:8px;background:#182431;color:#e5edf5;padding:9px 12px;cursor:pointer}
+.modal button.primary{background:#25cbb9;color:#062a2a;border-color:#25cbb9;font-weight:700}
+.modal button.danger{color:#ff8793;border-color:#613843}
+.material-form{display:grid;grid-template-columns:1fr 1.5fr .7fr .8fr 1fr auto;gap:8px;margin-bottom:16px}
+.material-form input,.material-form select,.material-table input,.estimate-grid input{width:100%;min-width:0;background:#0b121b;border:1px solid #2a394b;color:#e5edf5;border-radius:7px;padding:9px}
+.table-scroll{overflow:auto}.material-table{width:100%;border-collapse:collapse;font-size:12px;min-width:760px}
+.material-table th,.material-table td{padding:8px;border-bottom:1px solid #263443;text-align:left}
+.material-table th{color:#38c9bd;font-weight:700}.material-table input{width:85px;padding:6px}
+.empty-cell{text-align:center!important;color:#8c9bad;padding:24px!important}
+.modal-foot{margin:16px 0 0;padding-top:14px;border-top:1px solid #263443}
+.estimate-modal{max-width:680px}.estimate-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.estimate-grid label{display:grid;gap:7px;color:#9eacbc;font-size:12px}
+.estimate-summary{margin-top:18px;border:1px solid #2a394b;border-radius:10px;padding:12px}
+.estimate-summary>div{display:flex;justify-content:space-between;padding:9px 2px;border-bottom:1px solid #243241}
+.estimate-summary .grand-total{border:0;color:#35d1bf;font-size:15px;font-weight:800;padding-top:15px}
+@media(max-width:900px){.workspace{grid-template-columns:220px minmax(0,1fr)}.right{grid-column:1/-1;max-height:none}.projectbar{grid-template-columns:1fr 1fr}.top-actions{gap:5px}.top-actions button{font-size:11px;padding:7px}}
+@media(max-width:640px){.topbar{align-items:flex-start;flex-direction:column}.top-actions{width:100%;overflow-x:auto;flex-wrap:nowrap}.projectbar{grid-template-columns:1fr}.workspace{display:flex;flex-direction:column}.left{max-height:360px;overflow:auto}.drawing{min-height:520px}.right{max-height:none}.material-form{grid-template-columns:1fr 1fr}.material-form button{grid-column:1/-1}.estimate-grid{grid-template-columns:1fr}.modal{padding:12px;max-height:94vh}.brand{font-size:13px}}
+
+.canvas-wrap canvas{touch-action:none;display:block}.canvas-wrap{min-width:0;overflow:hidden}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const cloud = null; // Cloud sẽ được tích hợp ở giai đoạn sau theo kế hoạch.
+
+const $ = (s) => document.querySelector(s);
+const state = {
+  project: { name: "Dự án khảo sát mới", customer: "", address: "", note: "" },
+  materials: [], quote: { wastePercent: 5, discountPercent: 0, taxPercent: 0 },
+  floors: [{ id: crypto.randomUUID(), name: "Tầng 1", width: 20, height: 14, items: [] }],
+  activeFloor: 0, tool: "select", selected: null, scale: 34, offset: {x:0,y:0},
+  catalog: [
+    {type:"camera",name:"Camera Dome 2MP",icon:"◉",spec:"2MP · 2.8 mm · IR 20 m",color:"#ff667d"},
+    {type:"camera",name:"Camera thân 4MP",icon:"◉",spec:"4MP · 4 mm · IR 50 m",color:"#ff667d"},
+    {type:"camera",name:"Camera PTZ 4MP",icon:"◉",spec:"4MP · Zoom 25x · IR 100 m",color:"#ff667d"},
+    {type:"camera",name:"Camera Fisheye 5MP",icon:"◉",spec:"5MP · 360°",color:"#ff667d"},
+    {type:"wifi",name:"AP Wi-Fi 6 gắn trần",icon:"⌁",spec:"2.4 + 5 GHz",color:"#38c9bd"},
+    {type:"wifi",name:"AP Wi-Fi 6E tri-band",icon:"⌁",spec:"2.4 / 5 / 6 GHz",color:"#38c9bd"},
+    {type:"network",name:"Switch PoE 8 port",icon:"▤",spec:"8 port · PoE",color:"#f6b84b"},
+    {type:"network",name:"Đầu ghi NVR",icon:"▣",spec:"16 kênh",color:"#f6b84b"},
+    {type:"audio",name:"Loa âm trần 6W",icon:"♫",spec:"6 W",color:"#9c8cff"},
+    {type:"audio",name:"Micro thu âm",icon:"♩",spec:"Micro rời",color:"#9c8cff"},
+    {type:"security",name:"Cảm biến báo động",icon:"◇",spec:"Cảm biến",color:"#63d58b"}
+  ],
+  pendingType: null, history: [], future: [], gridVisible: true, drag: null
+};
+const floor = () => state.floors[state.activeFloor];
+const escapeHtml = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function render() {
+  $("#app").innerHTML = `
+  <header class="topbar">
+    <div class="brand"><span class="brandmark">9</span><span>KHẢO SÁT <b>HỆ THỐNG</b></span><small>v1.0.0</small></div>
+    <div class="top-actions"><button id="newProject">＋ Dự án</button><button id="undo">↶ Hoàn tác</button><button id="redo">↷ Làm lại</button><button id="save">Lưu</button><button id="export">JSON</button><button id="report">Báo cáo / PDF</button><button id="csv">Excel CSV</button><button id="dxf">DXF</button><button id="materials">Vật tư</button><button id="estimate">Dự toán</button><span class="cloud-state">${cloud ? "● Cloud sẵn sàng" : "● Bản nháp cục bộ"}</span></div>
+  </header>
+  <section class="projectbar">
+    <div><label>TÊN DỰ ÁN</label><input id="projectName" value="${escapeHtml(state.project.name)}"></div>
+    <div><label>KHÁCH HÀNG</label><input id="customer" placeholder="Tên khách hàng" value="${escapeHtml(state.project.customer)}"></div>
+    <div><label>ĐỊA ĐIỂM</label><input id="address" placeholder="Địa chỉ công trình" value="${escapeHtml(state.project.address)}"></div>
+    <div class="project-tools"><button id="import">Nhập dự án</button><button id="png">Ảnh PNG</button></div>
+  </section>
+  <main class="workspace">
+    <aside class="left">
+      <div class="panel-title">CÔNG CỤ THIẾT KẾ</div>
+      <div class="toolgrid">
+        ${[["select","↖","Chọn"],["wall","╱","Tường"],["room","□","Phòng"],["measure","↔","Đo"],["cable","⌁","Đi dây"],["erase","⌫","Xóa"]].map(([id,ic,n])=>`<button class="tool ${state.tool===id?"active":""}" data-tool="${id}"><span>${ic}</span>${n}</button>`).join("")}
+      </div>
+      <div class="section-head">TẦNG / KHU VỰC <button id="addFloor">＋</button></div>
+      <div class="floor-list">${state.floors.map((f,i)=>`<button class="floor ${i===state.activeFloor?"active":""}" data-floor="${i}">${escapeHtml(f.name)} <small>${f.items.length} thiết bị</small></button>`).join("")}</div>
+      <div class="section-head">DANH MỤC THIẾT BỊ</div>
+      <input class="search" id="catalogSearch" placeholder="Tìm thiết bị...">
+      <div id="catalog">${catalogHtml()}</div>
+    </aside>
+    <section class="drawing">
+      <div class="draw-toolbar"><div><b>${escapeHtml(floor().name)}</b><span class="muted"> · ${floor().width}m × ${floor().height}m</span></div><div><button id="zoomOut">−</button><button id="zoomIn">＋</button><button id="fit">Vừa màn hình</button><button id="gridToggle" class="${state.gridVisible?"active":""}">Lưới</button></div></div>
+      <div class="canvas-wrap"><canvas id="plan"></canvas><div class="canvas-hint">Chọn thiết bị bên trái rồi chạm vào mặt bằng để bố trí · Kéo thiết bị để di chuyển</div></div>
+      <div class="statusbar"><span id="coord">X: — · Y: —</span><span id="itemCount">${floor().items.length} thiết bị</span><span>Đơn vị: mét</span></div>
+    </section>
+    <aside class="right">
+      <div class="panel-title">THUỘC TÍNH / THÔNG TIN</div>
+      <div id="properties">${propertiesHtml()}</div>
+      <div class="section-head">THỐNG KÊ TẦNG</div>
+      <div class="stat"><span>Tổng thiết bị</span><b>${floor().items.length}</b></div>
+      <div class="stat"><span>Camera</span><b>${floor().items.filter(x=>x.type==="camera").length}</b></div>
+      <div class="stat"><span>Wi-Fi</span><b>${floor().items.filter(x=>x.type==="wifi").length}</b></div>
+      <div class="stat"><span>Thiết bị khác</span><b>${floor().items.filter(x=>!["camera","wifi"].includes(x.type)).length}</b></div><div class="stat"><span>Chiều dài tuyến dây</span><b>${floor().items.filter(x=>x.type==="cable").reduce((a,x)=>a+cableLength(x),0).toFixed(1)} m</b></div><div class="stat"><span>Tổng đơn giá đã nhập</span><b>${floor().items.reduce((a,x)=>a+(Number(x.unitPrice)||0),0).toLocaleString("vi-VN")} đ</b></div>
+      <p class="small-note">DORI và vùng phủ Wi-Fi được ước tính theo thông số thiết bị và mặt bằng; cần kiểm tra thực địa trước khi thi công.</p>
+    </aside>
+  </main>
+  <input type="file" id="fileInput" accept=".json,application/json" hidden><div id="modalRoot"></div>
+  `;
+  bind(); draw();
+  try { localStorage.setItem("khaoSatDraft", JSON.stringify(payload())); } catch(e) {}
+}
+function catalogHtml(filter="") {
+  return state.catalog.filter(x=>x.name.toLowerCase().includes(filter.toLowerCase())||x.spec.toLowerCase().includes(filter.toLowerCase())).map((x,i)=>`<button class="device" data-catalog="${state.catalog.indexOf(x)}"><span class="device-icon" style="color:${x.color}">${x.icon}</span><span><b>${x.name}</b><small>${x.spec}</small></span></button>`).join("");
+}
+function doriMetrics(item){
+  const mp=Number(item.resolution||4), fov=Number(item.fov||90), range=Number(item.range||30);
+  const pixels=Math.sqrt(mp*1000000*16/9);
+  const width=2*range*Math.tan((fov*Math.PI/180)/2);
+  const ppm=pixels/Math.max(width,.01);
+  return {ppm,identify:ppm>=250,recognize:ppm>=125,observe:ppm>=62.5,detect:ppm>=25};
+}
+function doriText(item){
+  const d=doriMetrics(item);
+  return `Mật độ tại ${Number(item.range||30)} m: <b>${d.ppm.toFixed(1)} px/m</b><br>Nhận dạng ≥250: ${d.identify?"Đạt":"Chưa đạt"} · Nhận biết ≥125: ${d.recognize?"Đạt":"Chưa đạt"}<br>Quan sát ≥62,5: ${d.observe?"Đạt":"Chưa đạt"} · Phát hiện ≥25: ${d.detect?"Đạt":"Chưa đạt"}`;
+}
+function cableLength(it){return Math.hypot((it.x2??it.x)-it.x,(it.y2??it.y)-it.y)}
+function allItems(){return state.floors.flatMap((f,fi)=>f.items.map(i=>({...i,floorName:f.name,floorIndex:fi})))}
+function propertiesHtml() {
+  const item = floor().items.find(x=>x.id===state.selected);
+  if (!item) return `<div class="empty"><span>⌖</span><b>Chưa chọn thiết bị</b><p>Chọn một thiết bị trên mặt bằng để xem và chỉnh sửa thông tin.</p></div><div class="form-row"><label>GHI CHÚ DỰ ÁN</label><textarea id="note" placeholder="Mô tả khảo sát...">${escapeHtml(state.project.note)}</textarea></div>`;
+  return `<div class="selected-head"><span class="device-icon">${item.icon}</span><div><b>${escapeHtml(item.name)}</b><small>${escapeHtml(item.spec)}</small></div></div>
+    <div class="form-row"><label>TÊN / MÃ THIẾT BỊ</label><input id="itemName" value="${escapeHtml(item.name)}"></div>
+    <div class="form-row"><label>MÃ ĐỊNH DANH</label><input id="itemCode" value="${escapeHtml(item.code)}"></div>
+    <div class="form-row two"><div><label>TỌA ĐỘ X (m)</label><input id="itemX" type="number" step=".1" value="${item.x.toFixed(1)}"></div><div><label>TỌA ĐỘ Y (m)</label><input id="itemY" type="number" step=".1" value="${item.y.toFixed(1)}"></div></div>
+    <div class="form-row"><label>GHI CHÚ</label><textarea id="itemNote">${escapeHtml(item.note||"")}</textarea></div>
+    ${item.type==="camera"?`<div class="form-row two"><div><label>ĐỘ PHÂN GIẢI (MP)</label><input id="resolution" type="number" min="1" max="32" step=".1" value="${item.resolution||4}"></div><div><label>GÓC NGANG (°)</label><input id="fov" type="number" min="10" max="180" value="${item.fov||90}"></div></div><div class="form-row two"><div><label>TẦM IR (m)</label><input id="range" type="number" min="1" value="${item.range||30}"></div><div><label>GÓC QUAY CAMERA (°)</label><input id="angle" type="number" min="0" max="359" value="${item.angle||0}"></div></div><div class="form-row"><label>ỐNG KÍNH (mm)</label><input id="lens" type="number" min="1" step=".1" value="${item.lens||2.8}"></div><div class="metric-card"><b>DORI ƯỚC TÍNH</b><div id="doriLive">${doriText(item)}</div></div>`:""}
+    ${item.type==="wifi"?`<div class="form-row"><label>BÁN KÍNH PHỦ SÓNG THAM KHẢO (m)</label><input id="wifiRadius" type="number" min="1" max="100" value="${item.radius||12}"></div><div class="form-row"><label>CÔNG SUẤT PHÁT (dBm)</label><input id="txPower" type="number" value="${item.txPower||20}"></div>`:""}
+    ${["cable","wall","room","measure"].includes(item.type)?`<div class="form-row"><label>LOẠI / GHI CHÚ ĐỐI TƯỢNG</label><input id="itemSpec" value="${escapeHtml(item.spec||"")}"></div>`:""}
+    <div class="form-row"><label>ĐƠN GIÁ (VNĐ)</label><input id="unitPrice" type="number" min="0" step="1000" value="${item.unitPrice||0}"></div>
+    <button class="danger full" id="deleteItem">Xóa đối tượng</button>`;
+}
+function bind() {
+  $("#projectName").onchange=e=>{state.project.name=e.target.value;persistLocal()};
+  $("#customer").onchange=e=>{state.project.customer=e.target.value;persistLocal()};
+  $("#address").onchange=e=>{state.project.address=e.target.value;persistLocal()};
+  $("#note")?.addEventListener("change",e=>{state.project.note=e.target.value;persistLocal()});
+  document.querySelectorAll("[data-tool]").forEach(b=>b.onclick=()=>{state.tool=b.dataset.tool;state.pendingType=null;render()});
+  document.querySelectorAll("[data-floor]").forEach(b=>b.onclick=()=>{state.activeFloor=+b.dataset.floor;state.selected=null;render()});
+  document.querySelectorAll("[data-catalog]").forEach(b=>b.onclick=()=>{state.pendingType=+b.dataset.catalog;state.tool="place";document.querySelectorAll(".device").forEach(x=>x.classList.remove("chosen"));b.classList.add("chosen");$("#coord").textContent="Đã chọn thiết bị · Chạm vào mặt bằng để đặt";});
+  $("#catalogSearch").oninput=e=>$("#catalog").innerHTML=catalogHtml(e.target.value);
+  $("#addFloor").onclick=()=>{checkpoint();const n=state.floors.length+1;state.floors.push({id:crypto.randomUUID(),name:`Tầng ${n}`,width:20,height:14,items:[]});state.activeFloor=state.floors.length-1;state.selected=null;render()};
+  $("#undo").onclick=undo;
+  $("#redo").onclick=redo;
+  $("#zoomIn").onclick=()=>{state.scale=Math.min(70,state.scale+5);draw()};
+  $("#zoomOut").onclick=()=>{state.scale=Math.max(16,state.scale-5);draw()};
+  $("#fit").onclick=()=>{state.scale=34;state.offset={x:0,y:0};draw()};
+  $("#gridToggle").onclick=e=>{state.gridVisible=!state.gridVisible;e.currentTarget.classList.toggle("active",state.gridVisible);draw()};
+  $("#save").onclick=saveProject;
+  $("#export").onclick=exportProject;
+  $("#report").onclick=printReport;
+  $("#csv").onclick=exportCsv;
+  $("#dxf").onclick=exportDxf;
+  $("#materials").onclick=showMaterials;
+  $("#estimate").onclick=showEstimate;
+  $("#import").onclick=()=>$("#fileInput").click();
+  $("#fileInput").onchange=importProject;
+  $("#png").onclick=()=>{const a=document.createElement("a");a.download="mat-bang-khao-sat.png";a.href=$("#plan").toDataURL("image/png");a.click()};
+  $("#newProject").onclick=()=>{if(confirm("Tạo dự án mới? Dữ liệu hiện tại cần được lưu trước.")){checkpoint();state.project={name:"Dự án khảo sát mới",customer:"",address:"",note:""};state.floors=[{id:crypto.randomUUID(),name:"Tầng 1",width:20,height:14,items:[]}];state.materials=[];state.quote={wastePercent:5,discountPercent:0,taxPercent:0};state.activeFloor=0;state.selected=null;render()}};
+  const item=floor().items.find(x=>x.id===state.selected);
+  if(item){
+    $("#itemName").onchange=e=>{checkpoint();item.name=e.target.value;render()};
+    $("#itemCode").onchange=e=>{checkpoint();item.code=e.target.value;persistLocal()};
+    $("#itemX").onchange=e=>{checkpoint();item.x=+e.target.value;draw();persistLocal()};
+    $("#itemY").onchange=e=>{checkpoint();item.y=+e.target.value;draw();persistLocal()};
+    $("#itemNote").onchange=e=>{checkpoint();item.note=e.target.value;persistLocal()};
+    ["resolution","fov","range","lens","angle","wifiRadius","txPower","unitPrice"].forEach(id=>{const el=$("#"+id);if(el)el.onchange=e=>{checkpoint();const key=id==="wifiRadius"?"radius":id==="txPower"?"txPower":id;item[key]=Number(e.target.value);render()}});
+    const specEl=$("#itemSpec");if(specEl)specEl.onchange=e=>{checkpoint();item.spec=e.target.value;render()};
+    $("#deleteItem").onclick=()=>{checkpoint();floor().items=floor().items.filter(x=>x.id!==item.id);state.selected=null;render()};
+  }
+}
+function snapshot(){return JSON.stringify({project:state.project,floors:state.floors,activeFloor:state.activeFloor,selected:state.selected})}
+function checkpoint(){state.history.push(snapshot());if(state.history.length>80)state.history.shift();state.future=[];updateHistoryButtons()}
+function restore(s){const d=JSON.parse(s);state.project=d.project;state.floors=d.floors;state.activeFloor=Math.min(d.activeFloor,state.floors.length-1);state.selected=d.selected;render()}
+function undo(){if(!state.history.length)return;state.future.push(snapshot());restore(state.history.pop())}
+function redo(){if(!state.future.length)return;state.history.push(snapshot());restore(state.future.pop())}
+function updateHistoryButtons(){const u=$("#undo"),r=$("#redo");if(u)u.disabled=!state.history.length;if(r)r.disabled=!state.future.length}
+function draw() {
+  const c=$("#plan"); if(!c)return;
+  const box=c.parentElement.getBoundingClientRect(), dpr=window.devicePixelRatio||1;
+  c.width=box.width*dpr;c.height=box.height*dpr;c.style.width=box.width+"px";c.style.height=box.height+"px";
+  const ctx=c.getContext("2d");ctx.scale(dpr,dpr);
+  const w=box.width,h=box.height,s=state.scale;
+  ctx.fillStyle="#0b1119";ctx.fillRect(0,0,w,h);
+  const ox=w/2-floor().width*s/2+state.offset.x, oy=h/2-floor().height*s/2+state.offset.y;
+  if(state.gridVisible){ctx.strokeStyle="#1a2633";ctx.lineWidth=1;for(let x=((ox%(s/2))+(s/2))%(s/2);x<w;x+=s/2){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}for(let y=((oy%(s/2))+(s/2))%(s/2);y<h;y+=s/2){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}}
+  ctx.fillStyle="#121c27";ctx.fillRect(ox,oy,floor().width*s,floor().height*s);
+  ctx.strokeStyle="#9a6a42";ctx.lineWidth=5;ctx.strokeRect(ox,oy,floor().width*s,floor().height*s);
+  ctx.fillStyle="#8b9aab";ctx.font="12px sans-serif";ctx.fillText("MẶT BẰNG · "+floor().name,ox+10,oy-12);
+  floor().items.forEach(it=>{
+    const x=ox+it.x*s,y=oy+it.y*s;
+    if(it.type==="wall"){
+      const x2=ox+(it.x2??it.x)*s,y2=oy+(it.y2??it.y)*s;
+      ctx.strokeStyle=it.id===state.selected?"#fff":"#d39a5c";ctx.lineWidth=6;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x2,y2);ctx.stroke();
+      ctx.fillStyle="#e5edf5";ctx.font="10px sans-serif";ctx.fillText(it.code,(x+x2)/2+5,(y+y2)/2-6);return;
+    }
+    if(it.type==="room"){
+      const x2=ox+(it.x2??it.x+2)*s,y2=oy+(it.y2??it.y+2)*s;
+      ctx.fillStyle="rgba(211,154,92,.12)";ctx.fillRect(x,y,x2-x,y2-y);
+      ctx.strokeStyle=it.id===state.selected?"#fff":"#d39a5c";ctx.lineWidth=2;ctx.strokeRect(x,y,x2-x,y2-y);
+      ctx.fillStyle="#e5edf5";ctx.font="10px sans-serif";ctx.fillText(it.name,x+5,y+15);return;
+    }
+    if(it.type==="measure"){
+      const x2=ox+(it.x2??it.x)*s,y2=oy+(it.y2??it.y)*s;
+      ctx.strokeStyle="#38c9bd";ctx.lineWidth=2;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([]);
+      const m=Math.hypot((it.x2??it.x)-it.x,(it.y2??it.y)-it.y);
+      ctx.fillStyle="#38c9bd";ctx.font="bold 11px sans-serif";ctx.fillText(m.toFixed(2)+" m",(x+x2)/2+5,(y+y2)/2-5);return;
+    }
+    if(it.type==="cable"){
+      const x2=ox+(it.x2??it.x)*s,y2=oy+(it.y2??it.y)*s;
+      ctx.strokeStyle="#38c9bd";ctx.lineWidth=3;ctx.setLineDash([7,5]);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([]);
+      ctx.fillStyle="#38c9bd";ctx.font="bold 10px sans-serif";ctx.fillText(it.code,(x+x2)/2+5,(y+y2)/2-5);return;
+    }
+    if(it.type==="camera"){
+      const radius=(Number(it.range)||30)*s, half=(Number(it.fov)||90)*Math.PI/360, angle=Number(it.angle||0)*Math.PI/180;
+      ctx.fillStyle="rgba(255,102,125,.13)";ctx.strokeStyle="rgba(255,102,125,.55)";ctx.lineWidth=1;
+      ctx.beginPath();ctx.moveTo(x,y);ctx.arc(x,y,radius,angle-half,angle+half);ctx.closePath();ctx.fill();ctx.stroke();
+    }
+    if(it.type==="wifi"){
+      const radius=(Number(it.radius)||12)*s;
+      ctx.fillStyle="rgba(56,201,189,.08)";ctx.strokeStyle="rgba(56,201,189,.45)";ctx.lineWidth=1;
+      ctx.beginPath();ctx.arc(x,y,radius,0,Math.PI*2);ctx.fill();ctx.stroke();
+    }
+    ctx.fillStyle=it.color;ctx.strokeStyle=it.id===state.selected?"#fff":"#0b1119";ctx.lineWidth=2;
+    ctx.beginPath();ctx.arc(x,y,10,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.fillStyle="#e5edf5";ctx.font="bold 11px sans-serif";ctx.fillText(it.code,x+13,y-10);
+  });
+  const point = e => {const r=c.getBoundingClientRect();return {px:e.clientX-r.left,py:e.clientY-r.top,x:(e.clientX-r.left-ox)/s,y:(e.clientY-r.top-oy)/s}};
+  c.onpointerdown=e=>{
+    const p=point(e);
+    if(state.pendingType!==null){checkpoint();const d=state.catalog[state.pendingType],num=floor().items.length+1;const item={id:crypto.randomUUID(),...d,code:`${d.type.toUpperCase().slice(0,2)}${String(num).padStart(2,"0")}`,x:Math.max(0,Math.min(floor().width,p.x)),y:Math.max(0,Math.min(floor().height,p.y)),note:"",resolution:d.type==="camera"?4:undefined,fov:d.type==="camera"?90:undefined,range:d.type==="camera"?30:undefined,lens:d.type==="camera"?2.8:undefined,radius:d.type==="wifi"?12:undefined,unitPrice:0};floor().items.push(item);state.selected=item.id;state.pendingType=null;render();return}
+    const hit=[...floor().items].reverse().find(it=>Math.hypot((it.x*s+ox)-p.px,(it.y*s+oy)-p.py)<16);
+    if(state.tool==="erase"&&hit){checkpoint();floor().items=floor().items.filter(i=>i.id!==hit.id);state.selected=null;render();return}
+    if(hit&&state.tool==="select"){state.selected=hit.id;state.drag={id:hit.id,startX:p.x,startY:p.y,origX:hit.x,origY:hit.y,moved:false};c.setPointerCapture(e.pointerId);draw();return}
+    if(["wall","room","measure","cable"].includes(state.tool)){
+      checkpoint();const num=floor().items.length+1;const names={wall:"Đoạn tường",room:"Khu vực phòng",measure:"Đo khoảng cách",cable:"Tuyến dây"};
+      const it={id:crypto.randomUUID(),type:state.tool,name:names[state.tool],icon:state.tool==="cable"?"⌁":"□",spec:"Đối tượng mặt bằng",color:"#d39a5c",code:`${state.tool.toUpperCase()}${num}`,x:p.x,y:p.y,x2:p.x,y2:p.y,note:""};
+      floor().items.push(it);state.selected=it.id;state.drag={id:it.id,startX:p.x,startY:p.y,origX:p.x,origY:p.y,shape:true,moved:false};c.setPointerCapture(e.pointerId);draw();return;
+    }
+    state.selected=null;render();
+  };
+  c.onpointermove=e=>{
+    const p=point(e);$("#coord").textContent=`X: ${p.x.toFixed(1)} m · Y: ${p.y.toFixed(1)} m`;
+    if(!state.drag)return;
+    const it=floor().items.find(v=>v.id===state.drag.id);if(!it)return;
+    if(state.drag.shape){it.x2=Math.max(0,Math.min(floor().width,p.x));it.y2=Math.max(0,Math.min(floor().height,p.y))}
+    else{it.x=Math.max(0,Math.min(floor().width,state.drag.origX+p.x-state.drag.startX));it.y=Math.max(0,Math.min(floor().height,state.drag.origY+p.y-state.drag.startY))}
+    state.drag.moved=true;draw();
+  };
+  c.onpointerup=()=>{if(state.drag){state.drag=null;render()}};
+  c.onpointercancel=()=>{state.drag=null;draw()};
+  $("#itemCount").textContent=floor().items.length+" thiết bị / đối tượng";
+  updateHistoryButtons();
+}
+function payload(){return {schemaVersion:2,appVersion:"1.0.0",updatedAt:new Date().toISOString(),project:state.project,floors:state.floors,materials:state.materials,quote:state.quote}}
+function persistLocal(){try{localStorage.setItem("khaoSatDraft",JSON.stringify(payload()))}catch(e){console.warn("Không thể lưu tự động:",e)}}
+function download(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+function saveProject(){localStorage.setItem("khaoSatDraft",JSON.stringify(payload()));$("#save").textContent="Đã lưu ✓";setTimeout(()=>$("#save").textContent="Lưu",1600)}
+function exportProject(){download("du-an-khao-sat.json",JSON.stringify(payload(),null,2),"application/json")}
+function importProject(e){const f=e.target.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{try{const d=JSON.parse(reader.result);if(!d.project||!Array.isArray(d.floors))throw Error();state.project=d.project;state.floors=d.floors;state.materials=Array.isArray(d.materials)?d.materials:[];state.quote=d.quote||{wastePercent:5,discountPercent:0,taxPercent:0};state.activeFloor=0;state.selected=null;render()}catch{alert("File dự án không hợp lệ.")}};reader.readAsText(f)}
+
+
+function money(n){return Number(n||0).toLocaleString("vi-VN")+" ₫"}
+function materialTotals(){
+  const rows=state.materials.map(m=>{const qty=Number(m.quantity||0),w=Number(m.wastePercent??state.quote.wastePercent??0),price=Number(m.unitPrice||0),billQty=qty*(1+w/100);return {...m,billQty,lineTotal:billQty*price}});
+  const materialSubtotal=rows.reduce((a,m)=>a+m.lineTotal,0);
+  const deviceTotal=allItems().reduce((a,x)=>a+(Number(x.unitPrice)||0),0);
+  const subtotal=materialSubtotal+deviceTotal,discount=subtotal*Number(state.quote.discountPercent||0)/100,afterDiscount=subtotal-discount,tax=afterDiscount*Number(state.quote.taxPercent||0)/100;
+  return {rows,materialSubtotal,deviceTotal,subtotal,discount,afterDiscount,tax,total:afterDiscount+tax};
+}
+function showMaterials(){
+  const root=$("#modalRoot");
+  const rows=state.materials.map((m,i)=>`<tr><td>${escapeHtml(m.code||"")}</td><td>${escapeHtml(m.name)}</td><td>${escapeHtml(m.unit||"cái")}</td><td><input data-mqty="${i}" type="number" min="0" step=".01" value="${m.quantity??1}"></td><td><input data-mwaste="${i}" type="number" min="0" step=".1" value="${m.wastePercent??state.quote.wastePercent}"></td><td><input data-mprice="${i}" type="number" min="0" step="1000" value="${m.unitPrice||0}"></td><td>${money((Number(m.quantity||0)*(1+Number(m.wastePercent??state.quote.wastePercent)/100))*Number(m.unitPrice||0))}</td><td><button data-mdel="${i}" class="danger">Xóa</button></td></tr>`).join("");
+  root.innerHTML=`<div class="modal-backdrop"><section class="modal"><div class="modal-head"><div><h2>Quản lý vật tư</h2><small>Danh mục vật tư của dự án · chưa tính thiết bị đã bố trí</small></div><button id="modalClose">✕</button></div><div class="material-form"><input id="mCode" placeholder="Mã vật tư"><input id="mName" placeholder="Tên vật tư *"><select id="mUnit"><option>cái</option><option>bộ</option><option>m</option><option>cuộn</option><option>hộp</option><option>kg</option><option>lít</option><option>gói</option></select><input id="mQty" type="number" min="0" step=".01" placeholder="Số lượng" value="1"><input id="mPrice" type="number" min="0" step="1000" placeholder="Đơn giá VNĐ" value="0"><button id="mAdd" class="primary">＋ Thêm vật tư</button></div><div class="table-scroll"><table class="material-table"><thead><tr><th>Mã</th><th>Tên vật tư</th><th>ĐVT</th><th>SL</th><th>Hao hụt %</th><th>Đơn giá</th><th>Thành tiền</th><th></th></tr></thead><tbody>${rows||'<tr><td colspan="8" class="empty-cell">Chưa có vật tư. Thêm vật tư ở phía trên.</td></tr>'}</tbody></table></div><div class="modal-foot"><span>Tổng vật tư: <b>${money(materialTotals().materialSubtotal)}</b></span><button id="modalDone" class="primary">Hoàn tất</button></div></section></div>`;
+  $("#modalClose").onclick=()=>{root.innerHTML="";render()};$("#modalDone").onclick=()=>{root.innerHTML="";render()};
+  $("#mAdd").onclick=()=>{const name=$("#mName").value.trim();if(!name){alert("Vui lòng nhập tên vật tư.");return}checkpoint();state.materials.push({id:crypto.randomUUID(),code:$("#mCode").value.trim(),name,unit:$("#mUnit").value,quantity:Number($("#mQty").value||0),wastePercent:Number(state.quote.wastePercent||0),unitPrice:Number($("#mPrice").value||0)});showMaterials()};
+  root.querySelectorAll("[data-mqty],[data-mwaste],[data-mprice]").forEach(el=>el.onchange=()=>{const i=Number(el.dataset.mqty??el.dataset.mwaste??el.dataset.mprice);checkpoint();if(el.dataset.mqty!==undefined)state.materials[i].quantity=Number(el.value);if(el.dataset.mwaste!==undefined)state.materials[i].wastePercent=Number(el.value);if(el.dataset.mprice!==undefined)state.materials[i].unitPrice=Number(el.value);showMaterials()});
+  root.querySelectorAll("[data-mdel]").forEach(el=>el.onclick=()=>{checkpoint();state.materials.splice(Number(el.dataset.mdel),1);showMaterials()});
+}
+function showEstimate(){
+  const root=$("#modalRoot"),t=materialTotals();
+  root.innerHTML=`<div class="modal-backdrop"><section class="modal estimate-modal"><div class="modal-head"><div><h2>Dự toán & báo giá</h2><small>${escapeHtml(state.project.name)}</small></div><button id="modalClose">✕</button></div><div class="estimate-grid"><label>Hao hụt mặc định (%)<input id="qWaste" type="number" min="0" step=".1" value="${state.quote.wastePercent??5}"></label><label>Chiết khấu (%)<input id="qDiscount" type="number" min="0" max="100" step=".1" value="${state.quote.discountPercent||0}"></label><label>Thuế (%)<input id="qTax" type="number" min="0" max="100" step=".1" value="${state.quote.taxPercent||0}"></label></div><div class="estimate-summary"><div><span>Vật tư sau hao hụt</span><b>${money(t.materialSubtotal)}</b></div><div><span>Thiết bị đã nhập đơn giá</span><b>${money(t.deviceTotal)}</b></div><div><span>Tạm tính</span><b>${money(t.subtotal)}</b></div><div><span>Chiết khấu</span><b>− ${money(t.discount)}</b></div><div><span>Sau chiết khấu</span><b>${money(t.afterDiscount)}</b></div><div><span>Thuế</span><b>${money(t.tax)}</b></div><div class="grand-total"><span>TỔNG DỰ TOÁN VẬT TƯ</span><b>${money(t.total)}</b></div></div><p class="small-note">Chưa bao gồm nhân công, vận chuyển hoặc chi phí khác nếu chưa được nhập thành vật tư. Thuế áp dụng theo tỷ lệ do người lập báo giá nhập.</p><div class="modal-foot"><button id="exportQuote">Xuất báo giá CSV</button><button id="modalDone" class="primary">Áp dụng</button></div></section></div>`;
+  $("#modalClose").onclick=()=>root.innerHTML="";
+  $("#modalDone").onclick=()=>{checkpoint();state.quote={wastePercent:Number($("#qWaste").value||0),discountPercent:Number($("#qDiscount").value||0),taxPercent:Number($("#qTax").value||0)};root.innerHTML="";render()};
+  $("#exportQuote").onclick=()=>{const q={wastePercent:Number($("#qWaste").value||0),discountPercent:Number($("#qDiscount").value||0),taxPercent:Number($("#qTax").value||0)};const prev=state.quote;state.quote=q;exportQuoteCsv();state.quote=prev};
+}
+function exportQuoteCsv(){
+  const t=materialTotals(),rows=[["Ma","Vat tu","Don vi","So luong","Hao hut %","SL tinh tien","Don gia","Thanh tien"],...t.rows.map(m=>[m.code,m.name,m.unit,m.quantity,m.wastePercent,m.billQty,m.unitPrice,m.lineTotal]),[],["","","","","","Vat tu", "",t.materialSubtotal],["","","","","","Thiet bi", "",t.deviceTotal],["","","","","","Tam tinh", "",t.subtotal],["","","","","","Chiet khau", "",t.discount],["","","","","","Thue", "",t.tax],["","","","","","Tong cong", "",t.total]];
+  download("bao-gia-vat-tu.csv","\uFEFF"+rows.map(r=>r.map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(",")).join("\r\n"),"text/csv;charset=utf-8");
+}
+
+function printReport(){
+  const items=allItems(), total=items.length, cams=items.filter(x=>x.type==="camera"), aps=items.filter(x=>x.type==="wifi"), cables=items.filter(x=>x.type==="cable");
+  const cost=items.reduce((a,x)=>a+(Number(x.unitPrice)||0),0), mt=materialTotals();
+  const rows=items.map(x=>`<tr><td>${escapeHtml(x.floorName)}</td><td>${escapeHtml(x.code)}</td><td>${escapeHtml(x.name)}</td><td>${x.x.toFixed(2)}, ${x.y.toFixed(2)}</td><td>${escapeHtml(x.spec||"")}</td><td>${Number(x.unitPrice||0).toLocaleString("vi-VN")}</td></tr>`).join("");
+  const w=window.open("","_blank"); if(!w){alert("Trình duyệt đang chặn cửa sổ báo cáo. Hãy cho phép cửa sổ bật lên.");return}
+  w.document.write(`<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Báo cáo khảo sát</title><style>body{font:14px Arial;color:#17202a;margin:28px}h1{margin-bottom:4px}small{color:#64748b}.stats{display:flex;gap:12px;margin:20px 0}.stats div{border:1px solid #cbd5e1;padding:12px;flex:1}table{border-collapse:collapse;width:100%;font-size:12px}td,th{border:1px solid #cbd5e1;padding:7px;text-align:left}th{background:#e2e8f0}.note{margin-top:20px;color:#475569}@media print{button{display:none}}</style></head><body><h1>BÁO CÁO KHẢO SÁT HỆ THỐNG</h1><b>${escapeHtml(state.project.name)}</b><br>Khách hàng: ${escapeHtml(state.project.customer||"—")}<br>Địa điểm: ${escapeHtml(state.project.address||"—")}<br><small>Ngày xuất: ${new Date().toLocaleString("vi-VN")}</small><div class="stats"><div><b>${state.floors.length}</b><br>Tầng</div><div><b>${total}</b><br>Đối tượng</div><div><b>${cams.length}</b><br>Camera</div><div><b>${aps.length}</b><br>AP Wi-Fi</div><div><b>${cables.reduce((a,x)=>a+cableLength(x),0).toFixed(1)} m</b><br>Tuyến dây</div></div><h2>Danh sách thiết bị / đối tượng</h2><table><thead><tr><th>Tầng</th><th>Mã</th><th>Tên</th><th>Tọa độ (m)</th><th>Thông số</th><th>Đơn giá (VNĐ)</th></tr></thead><tbody>${rows}</tbody></table><h2>Danh mục vật tư</h2><table><thead><tr><th>Mã</th><th>Vật tư</th><th>ĐVT</th><th>Số lượng</th><th>Hao hụt</th><th>Đơn giá</th><th>Thành tiền</th></tr></thead><tbody>${mt.rows.map(m=>`<tr><td>${escapeHtml(m.code||"")}</td><td>${escapeHtml(m.name)}</td><td>${escapeHtml(m.unit)}</td><td>${m.quantity}</td><td>${m.wastePercent}%</td><td>${money(m.unitPrice)}</td><td>${money(m.lineTotal)}</td></tr>`).join("")}</tbody></table><p class="note">Tổng vật tư sau hao hụt: ${money(mt.materialSubtotal)} · Tổng thiết bị: ${money(mt.deviceTotal)} · Tổng sau chiết khấu và thuế: ${money(mt.total)}. Tổng đơn giá thiết bị đã nhập: ${cost.toLocaleString("vi-VN")} VNĐ. DORI và vùng phủ Wi-Fi là ước tính sơ bộ, không thay thế đo kiểm thực địa.</p><button onclick="window.print()">In / Lưu PDF</button></body></html>`);
+  w.document.close();
+}
+function exportCsv(){
+  const rows=[["Tang","Ma","Ten","Loai","X_m","Y_m","X2_m","Y2_m","Thong_so","Ghi_chu","Don_gia_VND"]];
+  allItems().forEach(x=>rows.push([x.floorName,x.code,x.name,x.type,x.x,x.y,x.x2??"",x.y2??"",x.spec||"",x.note||"",x.unitPrice||0]));
+  rows.push([],["VẬT TƯ","Mã","Tên","ĐVT","Số lượng","Hao hụt %","Đơn giá","Thành tiền"]);materialTotals().rows.forEach(m=>rows.push(["",m.code,m.name,m.unit,m.quantity,m.wastePercent,m.unitPrice,m.lineTotal]));
+  const csv="\uFEFF"+rows.map(r=>r.map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(",")).join("\r\n");
+  download("thiet-bi-khao-sat.csv",csv,"text/csv;charset=utf-8");
+}
+function exportDxf(){
+  const out=["0","SECTION","2","HEADER","0","ENDSEC","0","SECTION","2","ENTITIES"];
+  for(const it of allItems()){
+    if(it.type==="wall"||it.type==="cable"||it.type==="measure"){
+      out.push("0","LINE","8",it.type.toUpperCase(),"10",String(it.x),"20",String(it.y),"30","0","11",String(it.x2??it.x),"21",String(it.y2??it.y),"31","0");
+    }else if(it.type==="room"){
+      const x2=it.x2??it.x+2,y2=it.y2??it.y+2;
+      [[it.x,it.y,x2,it.y],[x2,it.y,x2,y2],[x2,y2,it.x,y2],[it.x,y2,it.x,it.y]].forEach(a=>out.push("0","LINE","8","ROOM","10",String(a[0]),"20",String(a[1]),"30","0","11",String(a[2]),"21",String(a[3]),"31","0"));
+    }else{
+      out.push("0","POINT","8",it.type.toUpperCase(),"10",String(it.x),"20",String(it.y),"30","0");
+      out.push("0","TEXT","8","LABEL","10",String(it.x+.2),"20",String(it.y+.2),"30","0","40","0.25","1",`${it.code} ${it.name}`);
+    }
+  }
+  out.push("0","ENDSEC","0","EOF");
+  download("mat-bang-khao-sat.dxf",out.join("\r\n"),"application/dxf");
+}
+
+const old=localStorage.getItem("khaoSatDraft");if(old){try{const d=JSON.parse(old);state.project=d.project;state.floors=d.floors;state.materials=Array.isArray(d.materials)?d.materials:[];state.quote=d.quote||{wastePercent:5,discountPercent:0,taxPercent:0}}catch{}}
+render();window.addEventListener("resize",()=>draw());
+
+</script>
+</body>
+</html>
