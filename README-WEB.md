@@ -1,4 +1,4 @@
-# KHẢO SÁT HỆ THỐNG — v1.0.0
+# KHẢO SÁT HỆ THỐNG — v1.1.0
 
 Bản Web tiếng Việt, giao diện tối, ưu tiên thiết kế trên máy tính và có bố cục responsive cho tablet/điện thoại. Cloud/Firebase/đăng nhập chưa tích hợp theo yêu cầu.
 
@@ -24,7 +24,7 @@ Yêu cầu Node.js 20+:
 3. Mở URL localhost do Vite hiển thị.
 4. `npm run build` để tạo lại thư mục `dist/`.
 
-## Chức năng v1.0.0
+## Chức năng v1.1.0
 - Tạo dự án, nhập khách hàng, địa điểm và ghi chú.
 - Quản lý nhiều tầng; mặt bằng lưới theo mét.
 - Công cụ chọn, kéo thả, tường, phòng, đo khoảng cách, đi dây và xóa.
@@ -48,3 +48,10 @@ Yêu cầu Node.js 20+:
 
 ## Định dạng dữ liệu
 File dự án JSON có `schemaVersion: 2`; bản nhập cũ có `project` và `floors` vẫn được chấp nhận.
+
+
+## Bổ sung v1.1.0
+- Nhập ảnh mặt bằng JPG/PNG làm nền tham chiếu cho từng tầng.
+- Tự tối ưu ảnh nền trước khi lưu để hạn chế dung lượng dữ liệu đồng bộ Firestore.
+- Hỗ trợ thao tác canvas bằng chuột/cảm ứng, kéo mặt bằng, zoom bánh xe và pinch hai ngón; lưu bản vẽ sau khi kết thúc kéo thiết bị.
+- Ảnh nền là tài liệu tham chiếu; người dùng vẫn cần hiệu chuẩn tỷ lệ và kiểm tra số đo. Phiên bản này chưa tự động nhận dạng AI hoặc dựng CAD/3D từ ảnh.
