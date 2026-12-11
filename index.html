@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1119">
 <meta name="description" content="Phần mềm khảo sát, thiết kế và dự toán hệ thống camera, Wi-Fi, mạng và âm thanh.">
-<title>Khảo sát hệ thống v1.2.0</title>
+<title>Khảo sát hệ thống v1.2.3</title>
 <style>
 *{box-sizing:border-box} :root{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#e7edf5;background:#0b1119;font-synthesis:none}body{margin:0;min-width:320px}button,input,textarea{font:inherit}button{cursor:pointer;color:inherit;background:#151f2b;border:1px solid #293748;border-radius:9px;padding:9px 12px}button:hover{border-color:#2bcbb9;background:#182936}.topbar{height:62px;background:#0e151f;border-bottom:1px solid #263344;display:flex;align-items:center;justify-content:space-between;padding:0 18px;gap:12px}.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:1px}.brandmark{background:#27cbb8;color:#06211f;border-radius:8px;padding:5px 9px;font-size:20px}.brand small{color:#8190a2;font-size:11px}.top-actions{display:flex;align-items:center;gap:8px}.top-actions button:first-child{background:#21c7b5;color:#06211f;font-weight:700}.cloud-state{font-size:11px;color:#49d6a0;margin-left:8px}.projectbar{display:flex;align-items:end;gap:12px;padding:12px 18px;background:#101925;border-bottom:1px solid #263344}.projectbar>div{flex:1;min-width:0}.projectbar label,.form-row label{display:block;font-size:10px;letter-spacing:1.3px;color:#36cdbd;font-weight:800;margin-bottom:6px}.projectbar input,.form-row input,.form-row textarea,.search{width:100%;background:#0c141e;border:1px solid #2a394b;color:#e7edf5;border-radius:8px;padding:9px 10px;outline:none}.project-tools{display:flex;gap:8px;flex:0 0 auto!important}.workspace{height:calc(100vh - 142px);min-height:570px;display:grid;grid-template-columns:270px minmax(360px,1fr) 250px}.left,.right{background:#101823;overflow:auto;padding:14px;border-right:1px solid #263344}.right{border-right:0;border-left:1px solid #263344}.panel-title,.section-head{font-size:11px;letter-spacing:1.5px;font-weight:900;color:#31cbbb;margin:5px 0 12px}.toolgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.tool{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;color:#aab7c7;padding:10px 4px}.tool span{font-size:20px}.tool.active,.floor.active{border-color:#28cbb9;background:#123138;color:#4be0d0}.section-head{display:flex;justify-content:space-between;align-items:center;margin-top:22px}.section-head button{padding:3px 9px}.floor-list{display:grid;gap:6px}.floor{display:flex;justify-content:space-between;text-align:left}.floor small,.device small,.selected-head small{display:block;color:#8292a5;font-size:10px;margin-top:3px}.device{width:100%;display:flex;align-items:center;gap:10px;text-align:left;margin:6px 0;padding:10px}.device-icon{font-size:21px;width:28px;text-align:center;color:#38c9bd}.device b{font-size:12px}.device small{font-size:10px}.device.chosen{border-color:#2acbbb;background:#15333a}.search{margin:0 0 8px}.drawing{display:flex;flex-direction:column;min-width:0;background:#0b1119}.draw-toolbar,.statusbar{height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-bottom:1px solid #263344;gap:8px}.draw-toolbar button{padding:6px 10px}.muted{color:#8292a5;font-size:12px}.canvas-wrap{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:none}.canvas-wrap canvas{display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}.canvas-hint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#111d29dd;border:1px solid #2b3b4e;border-radius:20px;padding:7px 12px;color:#9cabbc;font-size:11px;pointer-events:none}.statusbar{height:32px;border-top:1px solid #263344;border-bottom:0;color:#8292a5;font-size:10px}.empty{padding:24px 8px;text-align:center;color:#8493a5}.empty span{font-size:34px;color:#35cbbd}.empty b{display:block;color:#dce5ef;margin:10px 0}.empty p,.small-note{font-size:11px;line-height:1.5}.form-row{margin:14px 0}.form-row textarea{min-height:80px;resize:vertical}.form-row.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.selected-head{display:flex;gap:9px;align-items:center;padding:12px;background:#14212d;border:1px solid #2a394b;border-radius:10px;font-size:12px}.selected-head .device-icon{font-size:24px}.danger{border-color:#713d49;color:#ff8b9a;background:#2a1820}.full{width:100%}.stat{display:flex;justify-content:space-between;padding:9px 2px;border-bottom:1px solid #243242;color:#a5b2c1;font-size:12px}.stat b{color:#eaf1f8}.small-note{color:#77899d;margin-top:14px}@media(max-width:900px){.workspace{grid-template-columns:220px minmax(300px,1fr)}.right{display:none}.projectbar{flex-wrap:wrap}.projectbar>div{min-width:140px}.top-actions .cloud-state{display:none}}@media(max-width:620px){.topbar{height:auto;min-height:58px;padding:9px 10px;flex-wrap:wrap}.brand{font-size:12px}.top-actions{gap:5px}.top-actions button{font-size:10px;padding:7px}.projectbar{padding:8px 10px;gap:7px}.projectbar>div{min-width:calc(50% - 8px)}.project-tools{display:none!important}.workspace{height:calc(100dvh - 190px);min-height:480px;grid-template-columns:142px minmax(180px,1fr)}.left{padding:8px}.toolgrid{grid-template-columns:repeat(2,1fr)}.tool{font-size:10px;padding:7px 2px}.device{padding:8px 5px;gap:4px}.device b{font-size:10px}.device small{font-size:9px}.device-icon{width:20px;font-size:16px}.panel-title,.section-head{font-size:9px}.draw-toolbar{padding:0 7px}.draw-toolbar button{font-size:9px;padding:5px}.canvas-hint{font-size:9px;max-width:90%;white-space:normal;text-align:center}.floor{font-size:10px;padding:7px 5px}.floor small{font-size:9px}}
 
@@ -103,6 +103,14 @@
 }
 @media(min-width:641px){.floorbar{min-height:46px}.workspace{height:calc(100vh - 188px)}}
 
+
+/* v1.2.3 — plan controls, opacity and touch-friendly device placement */
+.plan-settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.plan-settings-grid label{display:grid;gap:7px;color:#9eacbc;font-size:12px}
+.plan-settings-grid input{width:100%;background:#0b121b;border:1px solid #2a394b;color:#e5edf5;border-radius:7px;padding:9px}
+#planOpacity{accent-color:#2bcbb9;padding:0}
+.plan-settings-modal{max-width:620px}
+@media(max-width:640px){.plan-settings-grid{grid-template-columns:1fr 1fr}.plan-settings-modal .modal-foot{flex-wrap:wrap}.plan-settings-modal .modal-foot button{flex:1}}
 </style>
 </head>
 <body>
@@ -161,7 +169,7 @@ const state = {
     {type:"security",name:"Cảm biến báo động",icon:"◇",spec:"Cảm biến",color:"#63d58b"},
     {type:"security",name:"Đầu đọc thẻ / kiểm soát cửa",icon:"◇",spec:"Access control",color:"#63d58b"}
   ],
-  pendingType: null, history: [], future: [], gridVisible: true, drag: null
+  pendingType: null, history: [], future: [], gridVisible: true, drag: null, calibrationMode: false, calibrationPoints: []
 };
 const floor = () => state.floors[state.activeFloor];
 const escapeHtml = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -169,7 +177,7 @@ function render() {
   $("#app").innerHTML = `
   <header class="topbar">
     <button id="toggleSidebar" class="menu-toggle" aria-label="Mở menu">☰</button>
-    <div class="brand"><span class="brandmark">9</span><span>KHẢO SÁT <b>HỆ THỐNG</b></span><small>v1.2.0</small></div>
+    <div class="brand"><span class="brandmark">9</span><span>KHẢO SÁT <b>HỆ THỐNG</b></span><small>v1.2.3</small></div>
     <div class="top-actions"><button id="newProject">＋ Dự án</button><button id="undo">↶ Hoàn tác</button><button id="redo">↷ Làm lại</button><button id="save">Lưu</button><button id="export">JSON</button><button id="report">Báo cáo / PDF</button><button id="csv">Excel CSV</button><button id="dxf">DXF</button><button id="materials">Vật tư</button><button id="estimate">Dự toán</button><button id="scanPlan">Quét ảnh bản vẽ</button><button id="cloudLogin">Đăng nhập Google</button><button id="cloudLogout" style="display:none">Đăng xuất</button><span class="cloud-state" id="cloudState">● Chưa kết nối Cloud</span></div>
   </header>
   <nav class="floorbar" aria-label="Tầng và bản vẽ"><span class="floorbar-label">TẦNG</span>${state.floors.map((f,i)=>`<button class="floor-tab ${i===state.activeFloor?"active":""}" data-floor="${i}">${escapeHtml(f.name)}</button>`).join("")}<button id="addFloorTop" aria-label="Thêm tầng">＋</button><button id="scanPlanTop" class="floor-upload">↑ Cập nhật bản vẽ</button><button id="view3d" class="view3d">◇ 3D</button></nav>
@@ -192,7 +200,7 @@ function render() {
       <div id="catalog">${catalogHtml()}</div>
     </aside>
     <section class="drawing">
-      <div class="draw-toolbar"><div><b>${escapeHtml(floor().name)}</b><span class="muted"> · ${floor().width}m × ${floor().height}m</span></div><div class="draw-actions"><button id="scanPlanInline">↑ Cập nhật bản vẽ</button><button id="zoomOut">−</button><button id="zoomIn">＋</button><button id="fit">Vừa màn hình</button><button id="gridToggle" class="${state.gridVisible?"active":""}">Lưới</button></div></div>
+      <div class="draw-toolbar"><div><b>${escapeHtml(floor().name)}</b><span class="muted"> · ${floor().width}m × ${floor().height}m</span></div><div class="draw-actions"><button id="scanPlanInline">↑ Cập nhật bản vẽ</button><button id="planSettings">⚙ Nền / Kích thước</button><button id="zoomOut">−</button><button id="zoomIn">＋</button><button id="fit">Vừa màn hình</button><button id="gridToggle" class="${state.gridVisible?"active":""}">Lưới</button></div></div>
       <div class="canvas-wrap"><canvas id="plan"></canvas><div class="canvas-hint">Chọn thiết bị bên trái rồi chạm vào mặt bằng để bố trí · Kéo thiết bị để di chuyển</div></div>
       <div class="statusbar"><span id="coord">X: — · Y: —</span><span id="itemCount">${floor().items.length} thiết bị</span><span>Đơn vị: mét</span></div>
     </section>
@@ -233,6 +241,15 @@ function catalogHtml(filter="") {
   const order=["camera","wifi","network","audio","security"];
   return order.map(type=>{const items=filtered.filter(x=>x.type===type);if(!items.length)return "";return '<div class="device-group-title">' + names[type] + '</div>' + items.map(x=>'<button class="device" data-catalog="' + x.index + '"><span class="device-icon type-' + type + '">' + catalogIcon(type,x.color) + '</span><span><b>' + x.name + '</b><small>' + x.spec + '</small></span></button>').join("");}).join("");
 }
+function drawDeviceGlyph(ctx,it,x,y){
+  const color=it.color||"#38c9bd";ctx.save();ctx.translate(x,y);ctx.strokeStyle=color;ctx.fillStyle="none";ctx.lineWidth=2;ctx.lineCap="round";ctx.lineJoin="round";
+  if(it.type==="camera"){
+    ctx.beginPath();ctx.roundRect(-9,-5,14,10,2);ctx.stroke();ctx.beginPath();ctx.moveTo(5,-3);ctx.lineTo(11,-6);ctx.lineTo(11,6);ctx.lineTo(5,3);ctx.closePath();ctx.stroke();ctx.beginPath();ctx.arc(-3,0,3,0,Math.PI*2);ctx.stroke();
+  }else if(it.type==="wifi"){
+    [[-10,10,Math.PI*1.18,Math.PI*1.82],[-7,7,Math.PI*1.2,Math.PI*1.8],[-4,4,Math.PI*1.25,Math.PI*1.75]].forEach(([r1,r2,a,b])=>{ctx.beginPath();ctx.arc(0,1,r1,a,b);ctx.stroke();});ctx.beginPath();ctx.arc(0,9,1.4,0,Math.PI*2);ctx.fill();
+  }else{const glyph={network:"▤",audio:"♫",security:"◇"}[it.type]||"▣";ctx.font="bold 17px sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(glyph,0,1);}
+  ctx.restore();
+}
 function doriMetrics(item){
   const mp=Number(item.resolution||4), fov=Number(item.fov||90), range=Number(item.range||30);
   const pixels=Math.sqrt(mp*1000000*16/9);
@@ -249,7 +266,7 @@ function allItems(){return state.floors.flatMap((f,fi)=>f.items.map(i=>({...i,fl
 function propertiesHtml() {
   const item = floor().items.find(x=>x.id===state.selected);
   if (!item) return `<div class="empty"><span>⌖</span><b>Chưa chọn thiết bị</b><p>Chọn một thiết bị trên mặt bằng để xem và chỉnh sửa thông tin.</p></div><div class="form-row"><label>GHI CHÚ DỰ ÁN</label><textarea id="note" placeholder="Mô tả khảo sát...">${escapeHtml(state.project.note)}</textarea></div>`;
-  return `<div class="selected-head"><span class="device-icon">${item.icon}</span><div><b>${escapeHtml(item.name)}</b><small>${escapeHtml(item.spec)}</small></div></div>
+  return `<div class="selected-head"><span class="device-icon type-${item.type}">${catalogIcon(item.type,item.color||"#38c9bd")}</span><div><b>${escapeHtml(item.name)}</b><small>${escapeHtml(item.spec)}</small></div></div>
     <div class="form-row"><label>TÊN / MÃ THIẾT BỊ</label><input id="itemName" value="${escapeHtml(item.name)}"></div>
     <div class="form-row"><label>MÃ ĐỊNH DANH</label><input id="itemCode" value="${escapeHtml(item.code)}"></div>
     <div class="form-row two"><div><label>TỌA ĐỘ X (m)</label><input id="itemX" type="number" step=".1" value="${item.x.toFixed(1)}"></div><div><label>TỌA ĐỘ Y (m)</label><input id="itemY" type="number" step=".1" value="${item.y.toFixed(1)}"></div></div>
@@ -274,6 +291,7 @@ function bind() {
   $("#addFloorTop")?.addEventListener("click",addFloor);
   $("#scanPlanTop")?.addEventListener("click",()=>$("#planImageInput").click());
   $("#scanPlanInline")?.addEventListener("click",()=>$("#planImageInput").click());
+  $("#planSettings")?.addEventListener("click",showPlanSettings);
   $("#view3d")?.addEventListener("click",()=>alert("Chế độ xem 3D đang được hoàn thiện; bản vẽ 2D hiện tại vẫn được giữ nguyên."));
   $("#undo").onclick=undo;
   $("#redo").onclick=redo;
@@ -361,9 +379,9 @@ function draw() {
       ctx.fillStyle="rgba(56,201,189,.08)";ctx.strokeStyle="rgba(56,201,189,.45)";ctx.lineWidth=1;
       ctx.beginPath();ctx.arc(x,y,radius,0,Math.PI*2);ctx.fill();ctx.stroke();
     }
-    ctx.fillStyle=it.color;ctx.strokeStyle=it.id===state.selected?"#fff":"#0b1119";ctx.lineWidth=2;
-    ctx.beginPath();ctx.arc(x,y,10,0,Math.PI*2);ctx.fill();ctx.stroke();
-    ctx.fillStyle="#e5edf5";ctx.font="bold 11px sans-serif";ctx.fillText(it.code,x+13,y-10);
+    drawDeviceGlyph(ctx,it,x,y);
+    if(it.id===state.selected){ctx.beginPath();ctx.arc(x,y,15,0,Math.PI*2);ctx.strokeStyle="#ffffff";ctx.lineWidth=2;ctx.stroke();}
+    ctx.fillStyle="#e5edf5";ctx.font="bold 11px sans-serif";ctx.fillText(it.code,x+15,y-11);
   });
   const point = e => {const r=c.getBoundingClientRect();return {px:e.clientX-r.left,py:e.clientY-r.top,x:(e.clientX-r.left-ox)/s,y:(e.clientY-r.top-oy)/s}};
   const zoomAt=(factor,px,py)=>{const old=state.scale,next=Math.max(8,Math.min(120,old*factor));const currentOx=w/2-floor().width*old/2+state.offset.x,currentOy=h/2-floor().height*old/2+state.offset.y;const wx=(px-currentOx)/old,wy=(py-currentOy)/old;state.scale=next;state.offset.x=px-w/2-(wx-floor().width/2)*next;state.offset.y=py-h/2-(wy-floor().height/2)*next;};
@@ -371,10 +389,19 @@ function draw() {
     c.setPointerCapture(e.pointerId);activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
     if(activePointers.size>=2){const a=[...activePointers.values()],r=c.getBoundingClientRect();gesture={kind:"pinch",distance:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)};state.drag=null;return;}
     const p=point(e);
-    if(state.pendingType!==null){checkpoint();const d=state.catalog[state.pendingType],num=floor().items.length+1;const item={id:crypto.randomUUID(),...d,code:`${d.type.toUpperCase().slice(0,2)}${String(num).padStart(2,"0")}`,x:Math.max(0,Math.min(floor().width,p.x)),y:Math.max(0,Math.min(floor().height,p.y)),note:"",resolution:d.type==="camera"?4:undefined,fov:d.type==="camera"?90:undefined,range:d.type==="camera"?30:undefined,lens:d.type==="camera"?2.8:undefined,radius:d.type==="wifi"?12:undefined,unitPrice:0};floor().items.push(item);state.selected=item.id;state.pendingType=null;render();return;}
+    if(state.calibrationMode){
+      state.calibrationPoints.push({x:p.x,y:p.y});
+      if(state.calibrationPoints.length===1){$("#coord").textContent="Đã chọn điểm 1 · Chọn điểm thứ 2 trên bản vẽ";return;}
+      const a=state.calibrationPoints[0],b=state.calibrationPoints[1];state.calibrationMode=false;state.calibrationPoints=[];
+      const current=Math.hypot(b.x-a.x,b.y-a.y),known=Number(prompt("Nhập chiều dài thực tế giữa hai điểm (m):","5"));
+      if(Number.isFinite(known)&&known>0&&current>0){checkpoint();const factor=known/current;floor().width=Math.max(.1,floor().width*factor);floor().height=Math.max(.1,floor().height*factor);floor().items.forEach(it=>{["x","y","x2","y2"].forEach(k=>{if(Number.isFinite(it[k]))it[k]*=factor;});});persistLocal();render();}
+      else {draw();alert("Đã hủy hiệu chuẩn. Hãy nhập chiều dài lớn hơn 0.");}
+      return;
+    }
+    if(state.pendingType!==null){checkpoint();const d=state.catalog[state.pendingType],num=floor().items.length+1;const item={id:crypto.randomUUID(),...d,code:`${d.type.toUpperCase().slice(0,2)}${String(num).padStart(2,"0")}`,x:Math.max(0,Math.min(floor().width,p.x)),y:Math.max(0,Math.min(floor().height,p.y)),note:"",resolution:d.type==="camera"?4:undefined,fov:d.type==="camera"?90:undefined,range:d.type==="camera"?30:undefined,lens:d.type==="camera"?2.8:undefined,radius:d.type==="wifi"?12:undefined,unitPrice:0};floor().items.push(item);state.selected=item.id;state.pendingType=null;state.tool="select";render();return;}
     const hit=[...floor().items].reverse().find(it=>Math.hypot((it.x*s+ox)-p.px,(it.y*s+oy)-p.py)<22);
     if(state.tool==="erase"&&hit){checkpoint();floor().items=floor().items.filter(i=>i.id!==hit.id);state.selected=null;render();return;}
-    if(hit&&state.tool==="select"){state.selected=hit.id;state.drag={id:hit.id,startX:p.x,startY:p.y,origX:hit.x,origY:hit.y,moved:false};return;}
+    if(hit&&["select","place"].includes(state.tool)){state.selected=hit.id;state.drag={id:hit.id,startX:p.x,startY:p.y,origX:hit.x,origY:hit.y,moved:false};return;}
     if(["wall","room","measure","cable"].includes(state.tool)){checkpoint();const num=floor().items.length+1,names={wall:"Đoạn tường",room:"Khu vực phòng",measure:"Đo khoảng cách",cable:"Tuyến dây"};const it={id:crypto.randomUUID(),type:state.tool,name:names[state.tool],icon:state.tool==="cable"?"⌁":"□",spec:"Đối tượng mặt bằng",color:"#d39a5c",code:`${state.tool.toUpperCase()}${num}`,x:p.x,y:p.y,x2:p.x,y2:p.y,note:""};floor().items.push(it);state.selected=it.id;state.drag={id:it.id,startX:p.x,startY:p.y,origX:it.x,origY:it.y,shape:true,moved:false};return;}
     if(state.tool==="pan"||(!hit&&state.tool==="select")){gesture={kind:"pan",startX:e.clientX,startY:e.clientY,origX:state.offset.x,origY:state.offset.y};return;}
     state.selected=null;render();
@@ -395,6 +422,18 @@ function draw() {
   $("#itemCount").textContent=floor().items.length+" thiết bị / đối tượng";
   updateHistoryButtons();
 }
+function showPlanSettings(){
+  const root=$("#modalRoot"),f=floor();
+  root.innerHTML=`<div class="modal-backdrop"><section class="modal plan-settings-modal"><div class="modal-head"><div><h2>Thiết lập bản vẽ</h2><small>Điều chỉnh ảnh nền, kích thước và tỷ lệ mặt bằng</small></div><button id="planSettingsClose">✕</button></div>
+    <div class="plan-settings-grid"><label>Chiều rộng mặt bằng (m)<input id="planWidth" type="number" min="0.1" step="0.1" value="${Number(f.width)||20}"></label><label>Chiều dài mặt bằng (m)<input id="planHeight" type="number" min="0.1" step="0.1" value="${Number(f.height)||14}"></label></div>
+    <div class="form-row"><label>ĐỘ MỜ ẢNH NỀN: <b id="opacityValue">${Math.round(Number(f.backgroundOpacity??0.42)*100)}%</b></label><input id="planOpacity" type="range" min="0" max="100" value="${Math.round(Number(f.backgroundOpacity??0.42)*100)}"></div>
+    <p class="small-note">Độ mờ chỉ áp dụng cho ảnh mặt bằng. Icon thiết bị, đường dây và vùng phủ sóng giữ nguyên độ rõ nét.</p>
+    <div class="modal-foot"><button id="calibratePlan">Hiệu chuẩn theo đoạn đã biết</button><button id="applyPlanSettings" class="primary">Lưu kích thước</button></div></section></div>`;
+  $("#planSettingsClose").onclick=()=>root.innerHTML="";
+  $("#planOpacity").oninput=e=>{f.backgroundOpacity=Number(e.target.value)/100;$("#opacityValue").textContent=e.target.value+"%";draw();persistLocal()};
+  $("#applyPlanSettings").onclick=()=>{const w=Number($("#planWidth").value),h=Number($("#planHeight").value);if(!(w>0&&h>0)){alert("Chiều rộng và chiều dài phải lớn hơn 0.");return;}checkpoint();f.width=w;f.height=h;persistLocal();root.innerHTML="";draw();};
+  $("#calibratePlan").onclick=()=>{root.innerHTML="";state.calibrationMode=true;state.calibrationPoints=[];state.tool="select";alert("Chạm vào hai điểm trên bản vẽ có khoảng cách thực tế đã biết. Sau đó nhập chiều dài thực tế bằng mét.");};
+}
 function importPlanImage(e){
  const file=e.target.files&&e.target.files[0];if(!file)return;
  const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{
@@ -404,7 +443,7 @@ function importPlanImage(e){
   checkpoint();floor().backgroundImage=data;floor().backgroundOpacity=.42;floorImageCache.delete(floor().id);state.offset={x:0,y:0};persistLocal();render();alert('Đã thêm ảnh làm nền tham chiếu. Cần hiệu chuẩn tỷ lệ trước khi dùng số đo.');
  };img.onerror=()=>alert('Không đọc được ảnh. Hãy chọn JPG hoặc PNG.');img.src=reader.result;};reader.readAsDataURL(file);e.target.value='';
 }
-function payload(){return {schemaVersion:2,appVersion:"1.2.0",updatedAt:new Date().toISOString(),project:state.project,floors:state.floors,materials:state.materials,quote:state.quote}}
+function payload(){return {schemaVersion:2,appVersion:"1.2.3",updatedAt:new Date().toISOString(),project:state.project,floors:state.floors,materials:state.materials,quote:state.quote}}
 function persistLocal(){
   try{localStorage.setItem("khaoSatDraft",JSON.stringify(payload()))}catch(e){console.warn("Không thể lưu tự động:",e)}
   if(cloud.user && cloud.ready && !cloud.applyingRemote){
