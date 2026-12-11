@@ -128,8 +128,9 @@ function render() {
   `;
   bind(); draw();
   const loginBtn=$("#cloudLogin"),logoutBtn=$("#cloudLogout");
-  if(loginBtn) loginBtn.onclick=()=>signInWithRedirect(auth,new GoogleAuthProvider()).catch(e=>alert("Không thể đăng nhập: "+e.message));
-  if(logoutBtn) logoutBtn.onclick=()=>signOut(auth).catch(e=>alert("Không thể đăng xuất: "+e.message));
+  if(loginBtn){loginBtn.style.display=cloud.user?"none":"";loginBtn.onclick=()=>signInWithRedirect(auth,new GoogleAuthProvider()).catch(e=>alert("Không thể đăng nhập: "+e.message));}
+  if(logoutBtn){logoutBtn.style.display=cloud.user?"":"none";logoutBtn.onclick=()=>signOut(auth).catch(e=>alert("Không thể đăng xuất: "+e.message));}
+  const cloudLabel=$("#cloudState");if(cloudLabel&&cloud.user)cloudLabel.textContent="● Đang kết nối Cloud";
   try { localStorage.setItem("khaoSatDraft", JSON.stringify(payload())); } catch(e) {}
 }
 function catalogHtml(filter="") {
@@ -332,7 +333,9 @@ function connectCloudUser(user){
       if(!ss.exists() || !cloud.user || cloud.user.uid!==user.uid)return;
       const remote=ss.data();
       if(remote.ownerUid!==user.uid)return;
-      if(remote.updatedAt && remote.updatedAt!==payload().updatedAt) applyCloudData(remote);
+      const remoteContent=JSON.stringify({project:remote.project,floors:remote.floors,materials:remote.materials,quote:remote.quote});
+      const localContent=JSON.stringify({project:state.project,floors:state.floors,materials:state.materials,quote:state.quote});
+      if(remoteContent!==localContent) applyCloudData(remote);
     },err=>{console.error(err);if(status)status.textContent="● Lỗi đọc Cloud: "+err.code;});
   }).catch(e=>{console.error(e);cloud.ready=false;if(status)status.textContent="● Không truy cập được Cloud: "+e.code;});
 }
