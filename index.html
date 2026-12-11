@@ -130,6 +130,18 @@
  .draw-actions{overflow-x:auto;max-width:100%;scrollbar-width:none}
  .draw-actions::-webkit-scrollbar{display:none}
 }
+
+/* v1.2.6 — interactive isometric preview */
+.preview3d-backdrop{position:fixed;inset:0;z-index:1200;background:#050a10eF;display:grid;place-items:center;padding:18px}
+.preview3d{width:min(1180px,100%);height:min(820px,92vh);background:#101823;border:1px solid #2a3a4d;border-radius:16px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 90px #000b}
+.preview3d-head,.preview3d-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid #29394b}
+.preview3d-head b{color:#45d6c6;letter-spacing:1px}.preview3d-head small{display:block;color:#91a1b4;margin-top:4px}
+.preview3d-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.preview3d-controls button{padding:7px 12px}
+.preview3d-stage{flex:1;min-height:0;position:relative;background:radial-gradient(ellipse at 50% 40%,#172638,#080e16)}
+.preview3d-stage canvas{width:100%;height:100%;display:block}
+.preview3d-foot{border-top:1px solid #29394b;border-bottom:0;color:#91a1b4;font-size:11px}
+.preview3d-foot strong{color:#45d6c6}
+@media(max-width:650px){.preview3d-backdrop{padding:5px}.preview3d{height:95vh}.preview3d-head{align-items:flex-start;flex-direction:column}.preview3d-controls{width:100%}}
 </style>
 </head>
 <body>
@@ -298,6 +310,50 @@ function propertiesHtml() {
     <div class="form-row"><label>ĐƠN GIÁ (VNĐ)</label><input id="unitPrice" type="number" min="0" step="1000" value="${item.unitPrice||0}"></div>
     <button class="danger full" id="deleteItem">Xóa đối tượng</button>`;
 }
+
+function show3DPreview(){
+  const f=floor();let rotation=-.62,zoom=1;
+  const root=document.createElement("div");root.className="preview3d-backdrop";
+  root.innerHTML=`<section class="preview3d" role="dialog" aria-modal="true" aria-label="Xem phối cảnh 3D">
+    <header class="preview3d-head"><div><b>◇ PHỐI CẢNH 3D</b><small>${escapeHtml(state.project.name)} · ${escapeHtml(f.name)} · Mô hình khảo sát sơ bộ</small></div>
+    <div class="preview3d-controls"><button id="p3left">↶ Xoay trái</button><button id="p3right">↷ Xoay phải</button><button id="p3zoomout">−</button><button id="p3zoomin">＋</button><button id="p3reset">Căn giữa</button><button id="p3close">Đóng ✕</button></div></header>
+    <div class="preview3d-stage"><canvas id="p3canvas"></canvas></div>
+    <footer class="preview3d-foot"><span><strong>${f.items.length}</strong> thiết bị · Kích thước sàn ${f.width} × ${f.height} m</span><span>Phối cảnh isometric · Không thay thế mô hình BIM/thi công</span></footer></section>`;
+  document.body.appendChild(root);
+  const canvas=root.querySelector("#p3canvas"),ctx=canvas.getContext("2d");
+  function paint(){
+    const rect=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1;canvas.width=rect.width*dpr;canvas.height=rect.height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    const w=rect.width,h=rect.height,cx=w/2,cy=h*.54,scale=Math.min(w/(f.width+f.height)*.78,h/(f.width+f.height)*.72)*zoom;
+    const project=(x,y,z=0)=>{const a=x-f.width/2,b=y-f.height/2,rx=a*Math.cos(rotation)-b*Math.sin(rotation),ry=a*Math.sin(rotation)+b*Math.cos(rotation);return [cx+(rx-ry)*scale*.72,cy+(rx+ry)*scale*.36-z*scale*.72]};
+    const poly=(pts,fill,stroke="#40536a")=>{ctx.beginPath();pts.forEach((p,i)=>{const q=project(...p);i?ctx.lineTo(...q):ctx.moveTo(...q)});ctx.closePath();ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=stroke;ctx.lineWidth=1.2;ctx.stroke()};
+    ctx.clearRect(0,0,w,h);
+    poly([[0,0,0],[f.width,0,0],[f.width,f.height,0],[0,f.height,0]],"#172637","#5a7189");
+    ctx.strokeStyle="#26394c";ctx.lineWidth=.6;
+    for(let x=0;x<=f.width;x++){let a=project(x,0),b=project(x,f.height);ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke()}
+    for(let y=0;y<=f.height;y++){let a=project(0,y),b=project(f.width,y);ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke()}
+    f.items.filter(i=>i.type==="wall"||i.type==="room").forEach(it=>{const x=it.x,y=it.y,x2=it.x2??x+1,y2=it.y2??y+1;poly([[x,y,0],[x2,y,0],[x2,y2,0],[x,y2,0]],it.type==="wall"?"#bd895b66":"#38c9bd18",it.type==="wall"?"#d99a62":"#38c9bd")});
+    f.items.forEach(it=>{
+      const [px,py]=project(it.x,it.y,0),color=it.color|| (it.type==="camera"?"#f07183":it.type==="wifi"?"#42d4c5":"#e8b85d");
+      const height=it.type==="camera"||it.type==="wifi"?14:7;
+      const [tx,ty]=project(it.x,it.y,height);
+      ctx.strokeStyle=color;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(tx,ty);ctx.stroke();
+      ctx.fillStyle=color;ctx.beginPath();ctx.arc(tx,ty,it.type==="camera"?6:5,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle="#e7edf5";ctx.font="11px sans-serif";ctx.fillText((it.code||it.name||it.type).slice(0,18),tx+8,ty-7);
+      if(it.type==="camera"){
+        const a=(Number(it.angle)||0)*Math.PI/180,half=(effectiveCameraFov(it)||90)*Math.PI/360,r=Math.min(Number(it.range)||10,Math.max(f.width,f.height)*.7);
+        const p1=project(it.x+Math.cos(a-half)*r,it.y+Math.sin(a-half)*r,0),p2=project(it.x+Math.cos(a+half)*r,it.y+Math.sin(a+half)*r,0);
+        ctx.fillStyle="#ef718322";ctx.strokeStyle="#ef718399";ctx.beginPath();ctx.moveTo(tx,ty);ctx.lineTo(...p1);ctx.lineTo(...p2);ctx.closePath();ctx.fill();ctx.stroke();
+      }
+    });
+  }
+  root.querySelector("#p3left").onclick=()=>{rotation-=.15;paint()};root.querySelector("#p3right").onclick=()=>{rotation+=.15;paint()};
+  root.querySelector("#p3zoomin").onclick=()=>{zoom=Math.min(2.5,zoom*1.15);paint()};root.querySelector("#p3zoomout").onclick=()=>{zoom=Math.max(.45,zoom/1.15);paint()};
+  root.querySelector("#p3reset").onclick=()=>{rotation=-.62;zoom=1;paint()};
+  const close=()=>root.remove();root.querySelector("#p3close").onclick=close;root.addEventListener("click",e=>{if(e.target===root)close()});
+  const esc=e=>{if(e.key==="Escape"){close();document.removeEventListener("keydown",esc)}};document.addEventListener("keydown",esc);
+  requestAnimationFrame(paint);
+}
+
 function bind() {
   $("#projectName").onchange=e=>{state.project.name=e.target.value;persistLocal()};
   $("#customer").onchange=e=>{state.project.customer=e.target.value;persistLocal()};
@@ -313,7 +369,7 @@ function bind() {
   $("#scanPlanTop")?.addEventListener("click",()=>$("#planImageInput").click());
   $("#scanPlanInline")?.addEventListener("click",()=>$("#planImageInput").click());
   $("#planSettings")?.addEventListener("click",showPlanSettings); $("#mobileProperties")?.addEventListener("click",()=>{const ws=$(".workspace");ws.classList.toggle("properties-open");});
-  $("#view3d")?.addEventListener("click",()=>alert("Chế độ xem 3D đang được hoàn thiện; bản vẽ 2D hiện tại vẫn được giữ nguyên."));
+  $("#view3d")?.addEventListener("click",show3DPreview);
   $("#undo").onclick=undo;
   $("#redo").onclick=redo;
   $("#zoomIn").onclick=()=>{state.scale=Math.min(70,state.scale+5);draw()};
