@@ -44,7 +44,7 @@
 <div id="app"></div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithRedirect, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getAuth, GoogleAuthProvider, signInWithRedirect, getRedirectResult, setPersistence, browserLocalPersistence, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -128,7 +128,7 @@ function render() {
   `;
   bind(); draw();
   const loginBtn=$("#cloudLogin"),logoutBtn=$("#cloudLogout");
-  if(loginBtn){loginBtn.style.display=cloud.user?"none":"";loginBtn.onclick=()=>signInWithRedirect(auth,new GoogleAuthProvider()).catch(e=>alert("Không thể đăng nhập: "+e.message));}
+  if(loginBtn){loginBtn.style.display=cloud.user?"none":"";loginBtn.onclick=async()=>{try{await setPersistence(auth,browserLocalPersistence);await signInWithRedirect(auth,new GoogleAuthProvider());}catch(e){console.error("Google sign-in error:",e);alert("Không thể đăng nhập Google: "+(e.code||e.message));}};}
   if(logoutBtn){logoutBtn.style.display=cloud.user?"":"none";logoutBtn.onclick=()=>signOut(auth).catch(e=>alert("Không thể đăng xuất: "+e.message));}
   const cloudLabel=$("#cloudState");if(cloudLabel&&cloud.user)cloudLabel.textContent="● Đang kết nối Cloud";
   try { localStorage.setItem("khaoSatDraft", JSON.stringify(payload())); } catch(e) {}
@@ -339,6 +339,8 @@ function connectCloudUser(user){
     },err=>{console.error(err);if(status)status.textContent="● Lỗi đọc Cloud: "+err.code;});
   }).catch(e=>{console.error(e);cloud.ready=false;if(status)status.textContent="● Không truy cập được Cloud: "+e.code;});
 }
+getRedirectResult(auth).then(result=>{if(result&&result.user)console.log("Google sign-in redirect completed:",result.user.uid);}).catch(e=>{console.error("Google redirect result error:",e);const status=$("#cloudState");if(status)status.textContent="● Lỗi đăng nhập Google: "+(e.code||e.message);});
+
 onAuthStateChanged(auth,user=>{
   if(user){connectCloudUser(user);}
   else{
