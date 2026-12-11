@@ -64,7 +64,7 @@
   .draw-toolbar{height:46px}
 }
 
-</style>
+\n/* v1.0.2 canvas gestures */\n.canvas-wrap canvas{touch-action:none;overscroll-behavior:contain;cursor:grab}\n.toolgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}\n</style>
 </head>
 <body>
 <div id="app"></div>
@@ -127,7 +127,7 @@ function render() {
     <aside class="left">
       <div class="panel-title">CÔNG CỤ THIẾT KẾ</div>
       <div class="toolgrid">
-        ${[["select","↖","Chọn"],["wall","╱","Tường"],["room","□","Phòng"],["measure","↔","Đo"],["cable","⌁","Đi dây"],["erase","⌫","Xóa"]].map(([id,ic,n])=>`<button class="tool ${state.tool===id?"active":""}" data-tool="${id}"><span>${ic}</span>${n}</button>`).join("")}
+        ${[["select","↖","Chọn"],["pan","✥","Kéo"],["wall","╱","Tường"],["room","□","Phòng"],["door","⌒","Cửa đi"],["window","▤","Cửa sổ"],["zone","⬡","Vùng"],["measure","↔","Đo"],["cable","⌁","Đi dây"],["conduit","☰","Máng/ống"],["scale","↔","Tỉ lệ"],["background","▧","Căn nền"],["erase","⌫","Xóa"]].map(([id,ic,n])=>`<button class="tool ${state.tool===id?"active":""}" data-tool="${id}"><span>${ic}</span>${n}</button>`).join("")}
       </div>
       <div class="section-head">TẦNG / KHU VỰC <button id="addFloor">＋</button></div>
       <div class="floor-list">${state.floors.map((f,i)=>`<button class="floor ${i===state.activeFloor?"active":""}" data-floor="${i}">${escapeHtml(f.name)} <small>${f.items.length} thiết bị</small></button>`).join("")}</div>
@@ -290,29 +290,33 @@ function draw() {
     ctx.fillStyle="#e5edf5";ctx.font="bold 11px sans-serif";ctx.fillText(it.code,x+13,y-10);
   });
   const point = e => {const r=c.getBoundingClientRect();return {px:e.clientX-r.left,py:e.clientY-r.top,x:(e.clientX-r.left-ox)/s,y:(e.clientY-r.top-oy)/s}};
+  const activePointers=new Map(); let gesture=null;
+  const zoomAt=(factor,px,py)=>{const old=state.scale,next=Math.max(8,Math.min(120,old*factor));const wx=(px-ox)/old,wy=(py-oy)/old;state.scale=next;state.offset.x=px-w/2-(wx-floor().width/2)*next;state.offset.y=py-h/2-(wy-floor().height/2)*next;};
   c.onpointerdown=e=>{
+    c.setPointerCapture(e.pointerId);activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(activePointers.size>=2){const a=[...activePointers.values()],r=c.getBoundingClientRect();gesture={kind:"pinch",distance:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)};state.drag=null;return;}
     const p=point(e);
-    if(state.pendingType!==null){checkpoint();const d=state.catalog[state.pendingType],num=floor().items.length+1;const item={id:crypto.randomUUID(),...d,code:`${d.type.toUpperCase().slice(0,2)}${String(num).padStart(2,"0")}`,x:Math.max(0,Math.min(floor().width,p.x)),y:Math.max(0,Math.min(floor().height,p.y)),note:"",resolution:d.type==="camera"?4:undefined,fov:d.type==="camera"?90:undefined,range:d.type==="camera"?30:undefined,lens:d.type==="camera"?2.8:undefined,radius:d.type==="wifi"?12:undefined,unitPrice:0};floor().items.push(item);state.selected=item.id;state.pendingType=null;render();return}
-    const hit=[...floor().items].reverse().find(it=>Math.hypot((it.x*s+ox)-p.px,(it.y*s+oy)-p.py)<16);
-    if(state.tool==="erase"&&hit){checkpoint();floor().items=floor().items.filter(i=>i.id!==hit.id);state.selected=null;render();return}
-    if(hit&&state.tool==="select"){state.selected=hit.id;state.drag={id:hit.id,startX:p.x,startY:p.y,origX:hit.x,origY:hit.y,moved:false};c.setPointerCapture(e.pointerId);draw();return}
-    if(["wall","room","measure","cable"].includes(state.tool)){
-      checkpoint();const num=floor().items.length+1;const names={wall:"Đoạn tường",room:"Khu vực phòng",measure:"Đo khoảng cách",cable:"Tuyến dây"};
-      const it={id:crypto.randomUUID(),type:state.tool,name:names[state.tool],icon:state.tool==="cable"?"⌁":"□",spec:"Đối tượng mặt bằng",color:"#d39a5c",code:`${state.tool.toUpperCase()}${num}`,x:p.x,y:p.y,x2:p.x,y2:p.y,note:""};
-      floor().items.push(it);state.selected=it.id;state.drag={id:it.id,startX:p.x,startY:p.y,origX:p.x,origY:p.y,shape:true,moved:false};c.setPointerCapture(e.pointerId);draw();return;
-    }
+    if(state.pendingType!==null){checkpoint();const d=state.catalog[state.pendingType],num=floor().items.length+1;const item={id:crypto.randomUUID(),...d,code:`${d.type.toUpperCase().slice(0,2)}${String(num).padStart(2,"0")}`,x:Math.max(0,Math.min(floor().width,p.x)),y:Math.max(0,Math.min(floor().height,p.y)),note:"",resolution:d.type==="camera"?4:undefined,fov:d.type==="camera"?90:undefined,range:d.type==="camera"?30:undefined,lens:d.type==="camera"?2.8:undefined,radius:d.type==="wifi"?12:undefined,unitPrice:0};floor().items.push(item);state.selected=item.id;state.pendingType=null;render();return;}
+    const hit=[...floor().items].reverse().find(it=>Math.hypot((it.x*s+ox)-p.px,(it.y*s+oy)-p.py)<22);
+    if(state.tool==="erase"&&hit){checkpoint();floor().items=floor().items.filter(i=>i.id!==hit.id);state.selected=null;render();return;}
+    if(hit&&state.tool==="select"){state.selected=hit.id;state.drag={id:hit.id,startX:p.x,startY:p.y,origX:hit.x,origY:hit.y,moved:false};return;}
+    if(["wall","room","measure","cable"].includes(state.tool)){checkpoint();const num=floor().items.length+1,names={wall:"Đoạn tường",room:"Khu vực phòng",measure:"Đo khoảng cách",cable:"Tuyến dây"};const it={id:crypto.randomUUID(),type:state.tool,name:names[state.tool],icon:state.tool==="cable"?"⌁":"□",spec:"Đối tượng mặt bằng",color:"#d39a5c",code:`${state.tool.toUpperCase()}${num}`,x:p.x,y:p.y,x2:p.x,y2:p.y,note:""};floor().items.push(it);state.selected=it.id;state.drag={id:it.id,startX:p.x,startY:p.y,origX:it.x,origY:it.y,shape:true,moved:false};return;}
+    if(state.tool==="pan"||(!hit&&state.tool==="select")){gesture={kind:"pan",startX:e.clientX,startY:e.clientY,origX:state.offset.x,origY:state.offset.y};return;}
     state.selected=null;render();
   };
   c.onpointermove=e=>{
     const p=point(e);$("#coord").textContent=`X: ${p.x.toFixed(1)} m · Y: ${p.y.toFixed(1)} m`;
-    if(!state.drag)return;
-    const it=floor().items.find(v=>v.id===state.drag.id);if(!it)return;
-    if(state.drag.shape){it.x2=Math.max(0,Math.min(floor().width,p.x));it.y2=Math.max(0,Math.min(floor().height,p.y))}
-    else{it.x=Math.max(0,Math.min(floor().width,state.drag.origX+p.x-state.drag.startX));it.y=Math.max(0,Math.min(floor().height,state.drag.origY+p.y-state.drag.startY))}
+    if(activePointers.has(e.pointerId))activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(gesture?.kind==="pinch"&&activePointers.size>=2){const a=[...activePointers.values()],r=c.getBoundingClientRect(),d=Math.max(1,Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y));zoomAt(d/gesture.distance,(a[0].x+a[1].x)/2-r.left,(a[0].y+a[1].y)/2-r.top);gesture.distance=d;draw();return;}
+    if(gesture?.kind==="pan"){state.offset.x=gesture.origX+e.clientX-gesture.startX;state.offset.y=gesture.origY+e.clientY-gesture.startY;draw();return;}
+    if(!state.drag)return;const it=floor().items.find(v=>v.id===state.drag.id);if(!it)return;
+    if(state.drag.shape){it.x2=Math.max(0,Math.min(floor().width,p.x));it.y2=Math.max(0,Math.min(floor().height,p.y));}
+    else{it.x=Math.max(0,Math.min(floor().width,state.drag.origX+p.x-state.drag.startX));it.y=Math.max(0,Math.min(floor().height,state.drag.origY+p.y-state.drag.startY));}
     state.drag.moved=true;draw();
   };
-  c.onpointerup=()=>{if(state.drag){state.drag=null;render()}};
-  c.onpointercancel=()=>{state.drag=null;draw()};
+  const finishPointer=e=>{activePointers.delete(e.pointerId);if(activePointers.size<2&&gesture?.kind==="pinch")gesture=null;if(activePointers.size===0){gesture=null;if(state.drag){state.drag=null;render()}else draw();}};
+  c.onpointerup=finishPointer;c.onpointercancel=finishPointer;
+  c.onwheel=e=>{e.preventDefault();const r=c.getBoundingClientRect();zoomAt(e.deltaY<0?1.12:.89,e.clientX-r.left,e.clientY-r.top);draw();};
   $("#itemCount").textContent=floor().items.length+" thiết bị / đối tượng";
   updateHistoryButtons();
 }
