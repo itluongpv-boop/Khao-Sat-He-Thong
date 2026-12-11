@@ -42,8 +42,24 @@
 </head>
 <body>
 <div id="app"></div>
-<script>
-const cloud = null; // Cloud sẽ được tích hợp ở giai đoạn sau theo kế hoạch.
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithRedirect, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyD9UqLCM2-dUWbcuAz5gkc2aYRYJazdAug",
+  authDomain: "khaosathethong-c2c5c.firebaseapp.com",
+  projectId: "khaosathethong-c2c5c",
+  storageBucket: "khaosathethong-c2c5c.firebasestorage.app",
+  messagingSenderId: "252326693157",
+  appId: "1:252326693157:web:f09d1da245d1c2e968b2cc"
+};
+const firebaseApp = initializeApp(firebaseConfig);
+const auth = getAuth(firebaseApp);
+const db = getFirestore(firebaseApp);
+const cloud = { user: null, ready: false, applyingRemote: false, unsubscribe: null, saveTimer: null };
+
 
 const $ = (s) => document.querySelector(s);
 const state = {
@@ -72,7 +88,7 @@ function render() {
   $("#app").innerHTML = `
   <header class="topbar">
     <div class="brand"><span class="brandmark">9</span><span>KHẢO SÁT <b>HỆ THỐNG</b></span><small>v1.0.0</small></div>
-    <div class="top-actions"><button id="newProject">＋ Dự án</button><button id="undo">↶ Hoàn tác</button><button id="redo">↷ Làm lại</button><button id="save">Lưu</button><button id="export">JSON</button><button id="report">Báo cáo / PDF</button><button id="csv">Excel CSV</button><button id="dxf">DXF</button><button id="materials">Vật tư</button><button id="estimate">Dự toán</button><span class="cloud-state">${cloud ? "● Cloud sẵn sàng" : "● Bản nháp cục bộ"}</span></div>
+    <div class="top-actions"><button id="newProject">＋ Dự án</button><button id="undo">↶ Hoàn tác</button><button id="redo">↷ Làm lại</button><button id="save">Lưu</button><button id="export">JSON</button><button id="report">Báo cáo / PDF</button><button id="csv">Excel CSV</button><button id="dxf">DXF</button><button id="materials">Vật tư</button><button id="estimate">Dự toán</button><button id="cloudLogin">Đăng nhập Google</button><button id="cloudLogout" style="display:none">Đăng xuất</button><span class="cloud-state" id="cloudState">● Chưa kết nối Cloud</span></div>
   </header>
   <section class="projectbar">
     <div><label>TÊN DỰ ÁN</label><input id="projectName" value="${escapeHtml(state.project.name)}"></div>
@@ -111,6 +127,9 @@ function render() {
   <input type="file" id="fileInput" accept=".json,application/json" hidden><div id="modalRoot"></div>
   `;
   bind(); draw();
+  const loginBtn=$("#cloudLogin"),logoutBtn=$("#cloudLogout");
+  if(loginBtn) loginBtn.onclick=()=>signInWithRedirect(auth,new GoogleAuthProvider()).catch(e=>alert("Không thể đăng nhập: "+e.message));
+  if(logoutBtn) logoutBtn.onclick=()=>signOut(auth).catch(e=>alert("Không thể đăng xuất: "+e.message));
   try { localStorage.setItem("khaoSatDraft", JSON.stringify(payload())); } catch(e) {}
 }
 function catalogHtml(filter="") {
@@ -266,9 +285,69 @@ function draw() {
   updateHistoryButtons();
 }
 function payload(){return {schemaVersion:2,appVersion:"1.0.0",updatedAt:new Date().toISOString(),project:state.project,floors:state.floors,materials:state.materials,quote:state.quote}}
-function persistLocal(){try{localStorage.setItem("khaoSatDraft",JSON.stringify(payload()))}catch(e){console.warn("Không thể lưu tự động:",e)}}
+function persistLocal(){
+  try{localStorage.setItem("khaoSatDraft",JSON.stringify(payload()))}catch(e){console.warn("Không thể lưu tự động:",e)}
+  if(cloud.user && cloud.ready && !cloud.applyingRemote){
+    clearTimeout(cloud.saveTimer);
+    cloud.saveTimer=setTimeout(()=>saveCloud(),700);
+  }
+}
+async function saveCloud(){
+  if(!cloud.user || !cloud.ready || cloud.applyingRemote) return;
+  try{
+    const ref=doc(db,"users",cloud.user.uid,"workspaces","main");
+    await setDoc(ref,{...payload(),ownerUid:cloud.user.uid,updatedAt:new Date().toISOString(),serverUpdatedAt:serverTimestamp()},{merge:true});
+    const el=$("#cloudState"); if(el)el.textContent="● Đã đồng bộ Cloud";
+  }catch(e){console.error(e);const el=$("#cloudState");if(el)el.textContent="● Lỗi đồng bộ: "+e.code;}
+}
+function applyCloudData(d){
+  if(!d || !d.project || !Array.isArray(d.floors)) return false;
+  cloud.applyingRemote=true;
+  state.project=d.project;state.floors=d.floors;
+  state.materials=Array.isArray(d.materials)?d.materials:[];
+  state.quote=d.quote||{wastePercent:5,discountPercent:0,taxPercent:0};
+  state.activeFloor=0;state.selected=null;
+  try{localStorage.setItem("khaoSatDraft",JSON.stringify(payload()))}catch{}
+  render();cloud.applyingRemote=false;return true;
+}
+function connectCloudUser(user){
+  cloud.user=user;cloud.ready=false;
+  if(cloud.unsubscribe){cloud.unsubscribe();cloud.unsubscribe=null;}
+  const login=$("#cloudLogin"),logout=$("#cloudLogout"),status=$("#cloudState");
+  if(login)login.style.display="none";if(logout)logout.style.display="";
+  if(status)status.textContent="● Đang tải dữ liệu Cloud…";
+  const ref=doc(db,"users",user.uid,"workspaces","main");
+  getDoc(ref).then(async snap=>{
+    if(!cloud.user || cloud.user.uid!==user.uid)return;
+    if(snap.exists()){
+      applyCloudData(snap.data());
+      cloud.ready=true;
+      if(status)status.textContent="● Đã kết nối Cloud";
+    }else{
+      cloud.ready=true;
+      await saveCloud();
+      if(status)status.textContent="● Đã tạo bản Cloud đầu tiên";
+    }
+    cloud.unsubscribe=onSnapshot(ref,ss=>{
+      if(!ss.exists() || !cloud.user || cloud.user.uid!==user.uid)return;
+      const remote=ss.data();
+      if(remote.ownerUid!==user.uid)return;
+      if(remote.updatedAt && remote.updatedAt!==payload().updatedAt) applyCloudData(remote);
+    },err=>{console.error(err);if(status)status.textContent="● Lỗi đọc Cloud: "+err.code;});
+  }).catch(e=>{console.error(e);cloud.ready=false;if(status)status.textContent="● Không truy cập được Cloud: "+e.code;});
+}
+onAuthStateChanged(auth,user=>{
+  if(user){connectCloudUser(user);}
+  else{
+    cloud.user=null;cloud.ready=false;if(cloud.unsubscribe){cloud.unsubscribe();cloud.unsubscribe=null;}
+    const login=$("#cloudLogin"),logout=$("#cloudLogout"),status=$("#cloudState");
+    if(login)login.style.display="";if(logout)logout.style.display="none";
+    if(status)status.textContent="● Chưa đăng nhập Cloud";
+  }
+});
+
 function download(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
-function saveProject(){localStorage.setItem("khaoSatDraft",JSON.stringify(payload()));$("#save").textContent="Đã lưu ✓";setTimeout(()=>$("#save").textContent="Lưu",1600)}
+function saveProject(){persistLocal();saveCloud();$("#save").textContent="Đã lưu ✓";setTimeout(()=>$("#save").textContent="Lưu",1600)}
 function exportProject(){download("du-an-khao-sat.json",JSON.stringify(payload(),null,2),"application/json")}
 function importProject(e){const f=e.target.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{try{const d=JSON.parse(reader.result);if(!d.project||!Array.isArray(d.floors))throw Error();state.project=d.project;state.floors=d.floors;state.materials=Array.isArray(d.materials)?d.materials:[];state.quote=d.quote||{wastePercent:5,discountPercent:0,taxPercent:0};state.activeFloor=0;state.selected=null;render()}catch{alert("File dự án không hợp lệ.")}};reader.readAsText(f)}
 
