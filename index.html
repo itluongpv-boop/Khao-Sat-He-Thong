@@ -38,6 +38,32 @@
 
 .canvas-wrap canvas{touch-action:none;display:block}.canvas-wrap{min-width:0;overflow:hidden}
 
+
+/* v1.0.1: mobile drawer layout inspired by 9CCTV */
+.menu-toggle{display:none;flex:0 0 auto;font-size:20px;padding:7px 11px;border-radius:10px}
+@media(max-width:640px){
+  .topbar{display:flex;flex-direction:row!important;align-items:center!important;flex-wrap:nowrap!important;gap:9px;min-height:58px;height:auto}
+  .menu-toggle{display:inline-flex;align-items:center;justify-content:center}
+  .brand{flex:1;min-width:0;white-space:nowrap;overflow:hidden}
+  .brand small{display:none}
+  .top-actions{width:auto!important;max-width:48%;overflow-x:auto;flex:0 1 auto}
+  .top-actions button{white-space:nowrap}
+  .projectbar{display:grid!important;grid-template-columns:1fr 1fr!important}
+  .projectbar>div{min-width:0!important}
+  .workspace{position:relative;display:block!important;height:calc(100dvh - 166px)!important;min-height:420px;overflow:hidden}
+  .drawing{height:100%;min-height:0!important;width:100%}
+  .left{position:absolute;z-index:80;left:0;top:0;bottom:0;width:min(86vw,340px);max-height:none!important;height:100%;overflow-y:auto;padding:12px;box-shadow:18px 0 40px rgba(0,0,0,.45);transform:translateX(-110%);transition:transform .22s ease;border-right:1px solid #2c4053}
+  .workspace.sidebar-open .left{transform:translateX(0)}
+  .workspace.sidebar-open:after{content:"";position:absolute;z-index:70;inset:0;background:rgba(0,0,0,.55)}
+  .toolgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .tool{min-height:74px;font-size:11px;padding:9px 4px}
+  .tool span{font-size:22px}
+  .device{padding:10px 8px;gap:8px}
+  .device b{font-size:12px}.device small{font-size:10px}.device-icon{width:26px;font-size:19px}
+  .panel-title,.section-head{font-size:10px}
+  .draw-toolbar{height:46px}
+}
+
 </style>
 </head>
 <body>
@@ -87,6 +113,7 @@ const escapeHtml = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","
 function render() {
   $("#app").innerHTML = `
   <header class="topbar">
+    <button id="toggleSidebar" class="menu-toggle" aria-label="Mở menu">☰</button>
     <div class="brand"><span class="brandmark">9</span><span>KHẢO SÁT <b>HỆ THỐNG</b></span><small>v1.0.0</small></div>
     <div class="top-actions"><button id="newProject">＋ Dự án</button><button id="undo">↶ Hoàn tác</button><button id="redo">↷ Làm lại</button><button id="save">Lưu</button><button id="export">JSON</button><button id="report">Báo cáo / PDF</button><button id="csv">Excel CSV</button><button id="dxf">DXF</button><button id="materials">Vật tư</button><button id="estimate">Dự toán</button><button id="cloudLogin">Đăng nhập Google</button><button id="cloudLogout" style="display:none">Đăng xuất</button><span class="cloud-state" id="cloudState">● Chưa kết nối Cloud</span></div>
   </header>
@@ -127,6 +154,10 @@ function render() {
   <input type="file" id="fileInput" accept=".json,application/json" hidden><div id="modalRoot"></div>
   `;
   bind(); draw();
+  const menuBtn=$("#toggleSidebar"), workspace=$(".workspace");
+  if(menuBtn&&workspace){menuBtn.onclick=()=>workspace.classList.toggle("sidebar-open");
+    workspace.addEventListener("click",e=>{if(e.target.closest(".drawing")&&workspace.classList.contains("sidebar-open"))workspace.classList.remove("sidebar-open");},{once:true});
+  }
   const loginBtn=$("#cloudLogin"),logoutBtn=$("#cloudLogout");
   if(loginBtn){loginBtn.style.display=cloud.user?"none":"";loginBtn.onclick=async()=>{try{await setPersistence(auth,browserLocalPersistence);await signInWithRedirect(auth,new GoogleAuthProvider());}catch(e){console.error("Google sign-in error:",e);alert("Không thể đăng nhập Google: "+(e.code||e.message));}};}
   if(logoutBtn){logoutBtn.style.display=cloud.user?"":"none";logoutBtn.onclick=()=>signOut(auth).catch(e=>alert("Không thể đăng xuất: "+e.message));}
