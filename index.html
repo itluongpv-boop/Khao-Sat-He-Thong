@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1119">
 <meta name="description" content="Phần mềm khảo sát, thiết kế và dự toán hệ thống camera, Wi-Fi, mạng và âm thanh.">
-<title>Khảo sát hệ thống v1.1.0</title>
+<title>Khảo sát hệ thống v1.2.0</title>
 <style>
 *{box-sizing:border-box} :root{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#e7edf5;background:#0b1119;font-synthesis:none}body{margin:0;min-width:320px}button,input,textarea{font:inherit}button{cursor:pointer;color:inherit;background:#151f2b;border:1px solid #293748;border-radius:9px;padding:9px 12px}button:hover{border-color:#2bcbb9;background:#182936}.topbar{height:62px;background:#0e151f;border-bottom:1px solid #263344;display:flex;align-items:center;justify-content:space-between;padding:0 18px;gap:12px}.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:1px}.brandmark{background:#27cbb8;color:#06211f;border-radius:8px;padding:5px 9px;font-size:20px}.brand small{color:#8190a2;font-size:11px}.top-actions{display:flex;align-items:center;gap:8px}.top-actions button:first-child{background:#21c7b5;color:#06211f;font-weight:700}.cloud-state{font-size:11px;color:#49d6a0;margin-left:8px}.projectbar{display:flex;align-items:end;gap:12px;padding:12px 18px;background:#101925;border-bottom:1px solid #263344}.projectbar>div{flex:1;min-width:0}.projectbar label,.form-row label{display:block;font-size:10px;letter-spacing:1.3px;color:#36cdbd;font-weight:800;margin-bottom:6px}.projectbar input,.form-row input,.form-row textarea,.search{width:100%;background:#0c141e;border:1px solid #2a394b;color:#e7edf5;border-radius:8px;padding:9px 10px;outline:none}.project-tools{display:flex;gap:8px;flex:0 0 auto!important}.workspace{height:calc(100vh - 142px);min-height:570px;display:grid;grid-template-columns:270px minmax(360px,1fr) 250px}.left,.right{background:#101823;overflow:auto;padding:14px;border-right:1px solid #263344}.right{border-right:0;border-left:1px solid #263344}.panel-title,.section-head{font-size:11px;letter-spacing:1.5px;font-weight:900;color:#31cbbb;margin:5px 0 12px}.toolgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.tool{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;color:#aab7c7;padding:10px 4px}.tool span{font-size:20px}.tool.active,.floor.active{border-color:#28cbb9;background:#123138;color:#4be0d0}.section-head{display:flex;justify-content:space-between;align-items:center;margin-top:22px}.section-head button{padding:3px 9px}.floor-list{display:grid;gap:6px}.floor{display:flex;justify-content:space-between;text-align:left}.floor small,.device small,.selected-head small{display:block;color:#8292a5;font-size:10px;margin-top:3px}.device{width:100%;display:flex;align-items:center;gap:10px;text-align:left;margin:6px 0;padding:10px}.device-icon{font-size:21px;width:28px;text-align:center;color:#38c9bd}.device b{font-size:12px}.device small{font-size:10px}.device.chosen{border-color:#2acbbb;background:#15333a}.search{margin:0 0 8px}.drawing{display:flex;flex-direction:column;min-width:0;background:#0b1119}.draw-toolbar,.statusbar{height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-bottom:1px solid #263344;gap:8px}.draw-toolbar button{padding:6px 10px}.muted{color:#8292a5;font-size:12px}.canvas-wrap{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:none}.canvas-wrap canvas{display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}.canvas-hint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#111d29dd;border:1px solid #2b3b4e;border-radius:20px;padding:7px 12px;color:#9cabbc;font-size:11px;pointer-events:none}.statusbar{height:32px;border-top:1px solid #263344;border-bottom:0;color:#8292a5;font-size:10px}.empty{padding:24px 8px;text-align:center;color:#8493a5}.empty span{font-size:34px;color:#35cbbd}.empty b{display:block;color:#dce5ef;margin:10px 0}.empty p,.small-note{font-size:11px;line-height:1.5}.form-row{margin:14px 0}.form-row textarea{min-height:80px;resize:vertical}.form-row.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.selected-head{display:flex;gap:9px;align-items:center;padding:12px;background:#14212d;border:1px solid #2a394b;border-radius:10px;font-size:12px}.selected-head .device-icon{font-size:24px}.danger{border-color:#713d49;color:#ff8b9a;background:#2a1820}.full{width:100%}.stat{display:flex;justify-content:space-between;padding:9px 2px;border-bottom:1px solid #243242;color:#a5b2c1;font-size:12px}.stat b{color:#eaf1f8}.small-note{color:#77899d;margin-top:14px}@media(max-width:900px){.workspace{grid-template-columns:220px minmax(300px,1fr)}.right{display:none}.projectbar{flex-wrap:wrap}.projectbar>div{min-width:140px}.top-actions .cloud-state{display:none}}@media(max-width:620px){.topbar{height:auto;min-height:58px;padding:9px 10px;flex-wrap:wrap}.brand{font-size:12px}.top-actions{gap:5px}.top-actions button{font-size:10px;padding:7px}.projectbar{padding:8px 10px;gap:7px}.projectbar>div{min-width:calc(50% - 8px)}.project-tools{display:none!important}.workspace{height:calc(100dvh - 190px);min-height:480px;grid-template-columns:142px minmax(180px,1fr)}.left{padding:8px}.toolgrid{grid-template-columns:repeat(2,1fr)}.tool{font-size:10px;padding:7px 2px}.device{padding:8px 5px;gap:4px}.device b{font-size:10px}.device small{font-size:9px}.device-icon{width:20px;font-size:16px}.panel-title,.section-head{font-size:9px}.draw-toolbar{padding:0 7px}.draw-toolbar button{font-size:9px;padding:5px}.canvas-hint{font-size:9px;max-width:90%;white-space:normal;text-align:center}.floor{font-size:10px;padding:7px 5px}.floor small{font-size:9px}}
 
@@ -138,13 +138,28 @@ const state = {
     {type:"camera",name:"Camera thân 4MP",icon:"◉",spec:"4MP · 4 mm · IR 50 m",color:"#ff667d"},
     {type:"camera",name:"Camera PTZ 4MP",icon:"◉",spec:"4MP · Zoom 25x · IR 100 m",color:"#ff667d"},
     {type:"camera",name:"Camera Fisheye 5MP",icon:"◉",spec:"5MP · 360°",color:"#ff667d"},
+    {type:"camera",name:"Camera Turret 4MP",icon:"◉",spec:"4MP · 2.8 mm · mic",color:"#ff667d"},
+    {type:"camera",name:"Camera Wi-Fi 3MP",icon:"◉",spec:"3MP · đàm thoại 2 chiều",color:"#ff667d"},
+    {type:"camera",name:"Camera Cube trong nhà 2MP",icon:"◉",spec:"2MP · 2.8 mm · IR 10 m",color:"#ff667d"},
     {type:"wifi",name:"AP Wi-Fi 6 gắn trần",icon:"⌁",spec:"2.4 + 5 GHz",color:"#38c9bd"},
     {type:"wifi",name:"AP Wi-Fi 6E tri-band",icon:"⌁",spec:"2.4 / 5 / 6 GHz",color:"#38c9bd"},
+    {type:"wifi",name:"Router Wi-Fi gia đình",icon:"⌁",spec:"Ăng-ten rời · dual band",color:"#38c9bd"},
+    {type:"wifi",name:"Mesh node Wi-Fi 6",icon:"⌁",spec:"Mở rộng vùng phủ",color:"#38c9bd"},
+    {type:"wifi",name:"AP gắn tường In-wall",icon:"⌁",spec:"Wi-Fi · LAN",color:"#38c9bd"},
+    {type:"wifi",name:"AP ngoài trời Omni",icon:"⌁",spec:"Outdoor · 360°",color:"#38c9bd"},
+    {type:"wifi",name:"AP ngoài trời Sector 90°",icon:"⌁",spec:"Outdoor · 90°",color:"#38c9bd"},
     {type:"network",name:"Switch PoE 8 port",icon:"▤",spec:"8 port · PoE",color:"#f6b84b"},
     {type:"network",name:"Đầu ghi NVR",icon:"▣",spec:"16 kênh",color:"#f6b84b"},
+    {type:"network",name:"Router cân bằng tải",icon:"▤",spec:"WAN/LAN · Multi-WAN",color:"#f6b84b"},
+    {type:"network",name:"Tủ rack mạng",icon:"▣",spec:"6U / 10U / 20U",color:"#f6b84b"},
+    {type:"network",name:"Converter quang",icon:"▤",spec:"Media converter",color:"#f6b84b"},
     {type:"audio",name:"Loa âm trần 6W",icon:"♫",spec:"6 W",color:"#9c8cff"},
+    {type:"audio",name:"Loa hộp treo tường 20W",icon:"♫",spec:"20 W",color:"#9c8cff"},
+    {type:"audio",name:"Loa nén Horn 30W",icon:"♫",spec:"30 W",color:"#9c8cff"},
     {type:"audio",name:"Micro thu âm",icon:"♩",spec:"Micro rời",color:"#9c8cff"},
-    {type:"security",name:"Cảm biến báo động",icon:"◇",spec:"Cảm biến",color:"#63d58b"}
+    {type:"audio",name:"Còi hú báo động 110dB",icon:"♫",spec:"110 dB",color:"#9c8cff"},
+    {type:"security",name:"Cảm biến báo động",icon:"◇",spec:"Cảm biến",color:"#63d58b"},
+    {type:"security",name:"Đầu đọc thẻ / kiểm soát cửa",icon:"◇",spec:"Access control",color:"#63d58b"}
   ],
   pendingType: null, history: [], future: [], gridVisible: true, drag: null
 };
@@ -154,7 +169,7 @@ function render() {
   $("#app").innerHTML = `
   <header class="topbar">
     <button id="toggleSidebar" class="menu-toggle" aria-label="Mở menu">☰</button>
-    <div class="brand"><span class="brandmark">9</span><span>KHẢO SÁT <b>HỆ THỐNG</b></span><small>v1.1.0</small></div>
+    <div class="brand"><span class="brandmark">9</span><span>KHẢO SÁT <b>HỆ THỐNG</b></span><small>v1.2.0</small></div>
     <div class="top-actions"><button id="newProject">＋ Dự án</button><button id="undo">↶ Hoàn tác</button><button id="redo">↷ Làm lại</button><button id="save">Lưu</button><button id="export">JSON</button><button id="report">Báo cáo / PDF</button><button id="csv">Excel CSV</button><button id="dxf">DXF</button><button id="materials">Vật tư</button><button id="estimate">Dự toán</button><button id="scanPlan">Quét ảnh bản vẽ</button><button id="cloudLogin">Đăng nhập Google</button><button id="cloudLogout" style="display:none">Đăng xuất</button><span class="cloud-state" id="cloudState">● Chưa kết nối Cloud</span></div>
   </header>
   <nav class="floorbar" aria-label="Tầng và bản vẽ"><span class="floorbar-label">TẦNG</span>${state.floors.map((f,i)=>`<button class="floor-tab ${i===state.activeFloor?"active":""}" data-floor="${i}">${escapeHtml(f.name)}</button>`).join("")}<button id="addFloorTop" aria-label="Thêm tầng">＋</button><button id="scanPlanTop" class="floor-upload">↑ Cập nhật bản vẽ</button><button id="view3d" class="view3d">◇ 3D</button></nav>
@@ -206,7 +221,10 @@ function render() {
   try { localStorage.setItem("khaoSatDraft", JSON.stringify(payload())); } catch(e) {}
 }
 function catalogHtml(filter="") {
-  return state.catalog.filter(x=>x.name.toLowerCase().includes(filter.toLowerCase())||x.spec.toLowerCase().includes(filter.toLowerCase())).map((x,i)=>`<button class="device" data-catalog="${state.catalog.indexOf(x)}"><span class="device-icon" style="color:${x.color}">${x.icon}</span><span><b>${x.name}</b><small>${x.spec}</small></span></button>`).join("");
+  const names={camera:"CAMERA",wifi:"WI-FI",network:"ĐẦU GHI · MẠNG · TRỤC DÂY",audio:"ÂM THANH",security:"AN NINH · ĐO ĐẠC"};
+  const filtered=state.catalog.map((x,i)=>({...x,index:i})).filter(x=>x.name.toLowerCase().includes(filter.toLowerCase())||x.spec.toLowerCase().includes(filter.toLowerCase()));
+  const order=["camera","wifi","network","audio","security"];
+  return order.map(type=>{const items=filtered.filter(x=>x.type===type);if(!items.length)return "";return `<div class="device-group-title">${names[type]}</div>`+items.map(x=>`<button class="device" data-catalog="${x.index}"><span class="device-icon" style="color:${x.color}">${x.icon}</span><span><b>${x.name}</b><small>${x.spec}</small></span></button>`).join("")}).join("");
 }
 function doriMetrics(item){
   const mp=Number(item.resolution||4), fov=Number(item.fov||90), range=Number(item.range||30);
@@ -379,7 +397,7 @@ function importPlanImage(e){
   checkpoint();floor().backgroundImage=data;floor().backgroundOpacity=.42;floorImageCache.delete(floor().id);state.offset={x:0,y:0};persistLocal();render();alert('Đã thêm ảnh làm nền tham chiếu. Cần hiệu chuẩn tỷ lệ trước khi dùng số đo.');
  };img.onerror=()=>alert('Không đọc được ảnh. Hãy chọn JPG hoặc PNG.');img.src=reader.result;};reader.readAsDataURL(file);e.target.value='';
 }
-function payload(){return {schemaVersion:2,appVersion:"1.1.0",updatedAt:new Date().toISOString(),project:state.project,floors:state.floors,materials:state.materials,quote:state.quote}}
+function payload(){return {schemaVersion:2,appVersion:"1.2.0",updatedAt:new Date().toISOString(),project:state.project,floors:state.floors,materials:state.materials,quote:state.quote}}
 function persistLocal(){
   try{localStorage.setItem("khaoSatDraft",JSON.stringify(payload()))}catch(e){console.warn("Không thể lưu tự động:",e)}
   if(cloud.user && cloud.ready && !cloud.applyingRemote){
