@@ -291,7 +291,7 @@ function draw() {
   });
   const point = e => {const r=c.getBoundingClientRect();return {px:e.clientX-r.left,py:e.clientY-r.top,x:(e.clientX-r.left-ox)/s,y:(e.clientY-r.top-oy)/s}};
   const activePointers=new Map(); let gesture=null;
-  const zoomAt=(factor,px,py)=>{const old=state.scale,next=Math.max(8,Math.min(120,old*factor));const wx=(px-ox)/old,wy=(py-oy)/old;state.scale=next;state.offset.x=px-w/2-(wx-floor().width/2)*next;state.offset.y=py-h/2-(wy-floor().height/2)*next;};
+  const zoomAt=(factor,px,py)=>{const old=state.scale,next=Math.max(8,Math.min(120,old*factor));const currentOx=w/2-floor().width*old/2+state.offset.x,currentOy=h/2-floor().height*old/2+state.offset.y;const wx=(px-currentOx)/old,wy=(py-currentOy)/old;state.scale=next;state.offset.x=px-w/2-(wx-floor().width/2)*next;state.offset.y=py-h/2-(wy-floor().height/2)*next;};
   c.onpointerdown=e=>{
     c.setPointerCapture(e.pointerId);activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
     if(activePointers.size>=2){const a=[...activePointers.values()],r=c.getBoundingClientRect();gesture={kind:"pinch",distance:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)};state.drag=null;return;}
