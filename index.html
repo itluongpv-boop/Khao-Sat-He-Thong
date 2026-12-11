@@ -64,7 +64,46 @@
   .draw-toolbar{height:46px}
 }
 
-\n/* v1.0.2 canvas gestures */\n.canvas-wrap canvas{touch-action:none;overscroll-behavior:contain;cursor:grab}\n.toolgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}\n</style>
+\n/* v1.0.2 canvas gestures */\n.canvas-wrap canvas{touch-action:none;overscroll-behavior:contain;cursor:grab}\n.toolgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}\n
+/* v1.2.0 — mobile drawing workspace and 9CCTV-inspired controls */
+.floorbar{display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 14px;background:#0d141e;border-bottom:1px solid #263344;overflow-x:auto}
+.floorbar-label{font-size:10px;letter-spacing:1.4px;font-weight:900;color:#35cbbb;margin-right:4px}
+.floorbar button{white-space:nowrap;border-radius:22px;padding:7px 13px}
+.floorbar .floor-tab.active{background:#2bcbb9;color:#062522;border-color:#2bcbb9;font-weight:800}
+.floorbar .floor-upload{margin-left:auto;border-color:#2bcbb9;color:#55d9cb}
+.draw-actions{display:flex;align-items:center;gap:5px}
+.draw-actions button{white-space:nowrap}
+.device{min-height:48px;border-radius:11px}
+.tool{min-height:74px;border-radius:12px}
+.tool.active{box-shadow:inset 0 0 0 1px #2bcbb9}
+.canvas-wrap{touch-action:none;overscroll-behavior:contain}
+.canvas-wrap canvas{touch-action:none;user-select:none;-webkit-user-select:none}
+@media(max-width:640px){
+ body{overflow:hidden}
+ .topbar{height:58px;min-height:58px;padding:6px 9px;gap:7px}
+ .brand{font-size:11px;letter-spacing:.6px}.brandmark{font-size:18px;padding:5px 8px}
+ .top-actions{max-width:43%;gap:5px}.top-actions button{font-size:10px;padding:7px 9px}
+ .projectbar{padding:7px 9px;gap:6px;grid-template-columns:1fr 1fr!important}
+ .projectbar label{font-size:8px;margin-bottom:3px}.projectbar input{padding:7px 8px;font-size:12px}
+ .projectbar .project-tools{display:none!important}
+ .floorbar{min-height:43px;padding:5px 8px;gap:6px}.floorbar-label{font-size:9px}
+ .floorbar button{font-size:10px;padding:6px 10px}.floorbar .floor-upload{margin-left:0}
+ .workspace{height:calc(100dvh - 263px)!important;min-height:260px;display:block!important;position:relative;overflow:hidden}
+ .drawing{height:100%;width:100%;min-height:0!important}
+ .left{position:absolute!important;z-index:80!important;left:0;top:0;bottom:0;width:min(84vw,360px)!important;height:100%!important;max-height:none!important;overflow-y:auto!important;overscroll-behavior:contain;padding:12px!important;background:#101720!important;transform:translateX(-110%);transition:transform .22s ease;box-shadow:18px 0 42px #0009}
+ .workspace.sidebar-open .left{transform:translateX(0)}
+ .workspace.sidebar-open:after{content:"";position:absolute;z-index:70;inset:0;background:#0008}
+ .right{display:none!important}
+ .toolgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px}
+ .tool{min-height:70px;padding:8px 3px;font-size:10px}.tool span{font-size:21px}
+ .device{padding:9px 8px;min-height:48px;gap:8px}.device b{font-size:12px}.device small{font-size:10px}
+ .draw-toolbar{height:42px;padding:0 7px;gap:4px}.draw-toolbar>div:first-child{white-space:nowrap;font-size:12px}
+ .draw-actions{gap:3px}.draw-actions button{font-size:9px;padding:5px 7px}#scanPlanInline{display:none}
+ .canvas-hint{bottom:9px}.statusbar{height:27px}
+}
+@media(min-width:641px){.floorbar{min-height:46px}.workspace{height:calc(100vh - 188px)}}
+
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -118,6 +157,7 @@ function render() {
     <div class="brand"><span class="brandmark">9</span><span>KHẢO SÁT <b>HỆ THỐNG</b></span><small>v1.1.0</small></div>
     <div class="top-actions"><button id="newProject">＋ Dự án</button><button id="undo">↶ Hoàn tác</button><button id="redo">↷ Làm lại</button><button id="save">Lưu</button><button id="export">JSON</button><button id="report">Báo cáo / PDF</button><button id="csv">Excel CSV</button><button id="dxf">DXF</button><button id="materials">Vật tư</button><button id="estimate">Dự toán</button><button id="scanPlan">Quét ảnh bản vẽ</button><button id="cloudLogin">Đăng nhập Google</button><button id="cloudLogout" style="display:none">Đăng xuất</button><span class="cloud-state" id="cloudState">● Chưa kết nối Cloud</span></div>
   </header>
+  <nav class="floorbar" aria-label="Tầng và bản vẽ"><span class="floorbar-label">TẦNG</span>${state.floors.map((f,i)=>`<button class="floor-tab ${i===state.activeFloor?"active":""}" data-floor="${i}">${escapeHtml(f.name)}</button>`).join("")}<button id="addFloorTop" aria-label="Thêm tầng">＋</button><button id="scanPlanTop" class="floor-upload">↑ Cập nhật bản vẽ</button><button id="view3d" class="view3d">◇ 3D</button></nav>
   <section class="projectbar">
     <div><label>TÊN DỰ ÁN</label><input id="projectName" value="${escapeHtml(state.project.name)}"></div>
     <div><label>KHÁCH HÀNG</label><input id="customer" placeholder="Tên khách hàng" value="${escapeHtml(state.project.customer)}"></div>
@@ -137,7 +177,7 @@ function render() {
       <div id="catalog">${catalogHtml()}</div>
     </aside>
     <section class="drawing">
-      <div class="draw-toolbar"><div><b>${escapeHtml(floor().name)}</b><span class="muted"> · ${floor().width}m × ${floor().height}m</span></div><div><button id="zoomOut">−</button><button id="zoomIn">＋</button><button id="fit">Vừa màn hình</button><button id="gridToggle" class="${state.gridVisible?"active":""}">Lưới</button></div></div>
+      <div class="draw-toolbar"><div><b>${escapeHtml(floor().name)}</b><span class="muted"> · ${floor().width}m × ${floor().height}m</span></div><div class="draw-actions"><button id="scanPlanInline">↑ Cập nhật bản vẽ</button><button id="zoomOut">−</button><button id="zoomIn">＋</button><button id="fit">Vừa màn hình</button><button id="gridToggle" class="${state.gridVisible?"active":""}">Lưới</button></div></div>
       <div class="canvas-wrap"><canvas id="plan"></canvas><div class="canvas-hint">Chọn thiết bị bên trái rồi chạm vào mặt bằng để bố trí · Kéo thiết bị để di chuyển</div></div>
       <div class="statusbar"><span id="coord">X: — · Y: —</span><span id="itemCount">${floor().items.length} thiết bị</span><span>Đơn vị: mét</span></div>
     </section>
@@ -204,7 +244,12 @@ function bind() {
   document.querySelectorAll("[data-floor]").forEach(b=>b.onclick=()=>{state.activeFloor=+b.dataset.floor;state.selected=null;render()});
   document.querySelectorAll("[data-catalog]").forEach(b=>b.onclick=()=>{state.pendingType=+b.dataset.catalog;state.tool="place";document.querySelectorAll(".device").forEach(x=>x.classList.remove("chosen"));b.classList.add("chosen");$("#coord").textContent="Đã chọn thiết bị · Chạm vào mặt bằng để đặt";});
   $("#catalogSearch").oninput=e=>$("#catalog").innerHTML=catalogHtml(e.target.value);
-  $("#addFloor").onclick=()=>{checkpoint();const n=state.floors.length+1;state.floors.push({id:crypto.randomUUID(),name:`Tầng ${n}`,width:20,height:14,items:[]});state.activeFloor=state.floors.length-1;state.selected=null;render()};
+  const addFloor=()=>{checkpoint();const n=state.floors.length+1;state.floors.push({id:crypto.randomUUID(),name:`Tầng ${n}`,width:20,height:14,items:[]});state.activeFloor=state.floors.length-1;state.selected=null;render()};
+  $("#addFloor").onclick=addFloor;
+  $("#addFloorTop")?.addEventListener("click",addFloor);
+  $("#scanPlanTop")?.addEventListener("click",()=>$("#planImageInput").click());
+  $("#scanPlanInline")?.addEventListener("click",()=>$("#planImageInput").click());
+  $("#view3d")?.addEventListener("click",()=>alert("Chế độ xem 3D đang được hoàn thiện; bản vẽ 2D hiện tại vẫn được giữ nguyên."));
   $("#undo").onclick=undo;
   $("#redo").onclick=redo;
   $("#zoomIn").onclick=()=>{state.scale=Math.min(70,state.scale+5);draw()};
